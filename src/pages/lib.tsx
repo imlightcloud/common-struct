@@ -3,7 +3,7 @@ import { setPanelContent, navigatePage, awaitSideLayout, hideBody, setBodyConten
 import { motion } from "motion/react";
 import { anim, loadAnimConfig } from "@/config/animation";
 
-export async function changePage(pid:string, currentPid?:string){
+export async function changePage(pid:string, changeSidePanel:boolean = true, currentPid?:string){
     const cur = currentPid ?? getCurrentPid();
     await loadAnimConfig();
     const same = pid === cur;
@@ -11,6 +11,16 @@ export async function changePage(pid:string, currentPid?:string){
 
     if (!same) {
         navigatePage(pid, pageDefinition.title);
+    }
+
+    if (same) {
+        setBodyContent(pageDefinition.body);
+        return;
+    }
+
+    if (!changeSidePanel) {
+        setBodyContent(pageDefinition.body);
+        return;
     }
 
     let panelContent;
@@ -26,16 +36,11 @@ export async function changePage(pid:string, currentPid?:string){
             break;
 
         case "list":
-            panelContent = <div className="py-4 pr-6">{list_to_component(pageDefinition.panel.content, pid)}</div>;
+            panelContent = <div className="py-4 pr-6">{list_to_component(pageDefinition.panel.content)}</div>;
             break;
 
         default:
             panelContent = pageDefinition.panel.content;
-    }
-
-    if (same) {
-        setBodyContent(pageDefinition.body);
-        return;
     }
 
     setPanelContent(panelContent, spring);
@@ -44,7 +49,7 @@ export async function changePage(pid:string, currentPid?:string){
     setBodyContent(pageDefinition.body);
 }
 
-function list_to_component(list:any, currentPid:string){
+function list_to_component(list:any){
     let key = 0;
     const elements: React.ReactNode[] = [];
     const stagger = anim.stagger;
@@ -60,7 +65,7 @@ function list_to_component(list:any, currentPid:string){
                 transition={{ delay: initialDelay + key * stagger, duration: animDuration }}
                 exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
             >
-                <SideNavBtn to={item.pid} title={item.title} icon={item.icon} currentPid={currentPid} />
+                <SideNavBtn to={item.pid} title={item.title} icon={item.icon} />
             </motion.div>
         );
     }

@@ -2,6 +2,7 @@ import { LuLayoutGrid } from "react-icons/lu";
 import { RiHome2Fill, RiSettingsFill } from "react-icons/ri";
 
 const config = {
+    fixedPagesNumber: 3, //Max: 4, otherwise the layout would crash.
     fixedPages: [{
         pid: "home",
         icon: <RiHome2Fill />,

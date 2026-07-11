@@ -13,7 +13,7 @@ export default function QuickBtn({ currentPid, to, children }:{ currentPid:strin
             selected?"":"hover:bg-base-300/80 active:scale-90"
         )}
         onClick={() => {
-            changePage(to, currentPid);
+            changePage(to, true, currentPid);
         }}>
             { children }
         </button>

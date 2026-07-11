@@ -12,8 +12,8 @@ const list = {
             list: [
                 {
                     icon: <></>,
-                    title: "Theme",
-                    pid: "diy.theme"
+                    title: "Home",
+                    pid: "home"
             	}
             ]
         }

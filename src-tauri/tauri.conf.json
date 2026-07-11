@@ -17,7 +17,7 @@
         "height": 585,
         "decorations": false,
         "transparent": true,
-        "shadow": false
+        "shadow": true
       }
     ],
     "security": {

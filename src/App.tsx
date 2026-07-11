@@ -16,7 +16,7 @@ function AppContent() {
   useEffect(() => {
     if (!pid) {
       const firstPage = (getInternalConfig("router.fixedPages") as Array<{pid:string}>)[0].pid;
-      changePage(firstPage, '');
+      changePage(firstPage);
     }
   }, [pid]);
 
@@ -31,7 +31,7 @@ function AppContent() {
         </SidePanel>
         <BodyContainer />
       </div>
-      <span className="text-xs text-base-content/75 fixed bottom-5.5 right-8.5 z-2 py-0.5 px-2 rounded-md backdrop-blur-lg select-none">{ getInternalConfig("basics.copyRightText") }</span>
+      <span className="text-xs text-base-content/75 fixed bottom-1 right-1 z-2 py-0.5 px-2 rounded-md backdrop-blur-lg select-none">{ getInternalConfig("basics.copyRightText") }</span>
     </Background>
   );
 }
