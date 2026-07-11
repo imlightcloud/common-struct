@@ -6,9 +6,12 @@ import { FiMinus } from "react-icons/fi";
 import { IoChevronBackOutline, IoClose } from "react-icons/io5";
 import { AnimatePresence, motion } from "motion/react";
 import QuickBtn from "@/component/QiuckBtn";
+import { usePage } from "@/context";
+import { changePage } from "@/pages/lib";
 const SHOW_DEBUG = false;
 
-export default function Header({ pid, title, lastPid }:{ pid:string, title:string, lastPid:string }){
+export default function Header(){
+    const { pid, title, lastPid } = usePage();
     const currentWindow = getCurrentWindow();
     const [testFixed, setTestFixed] = useState(false);
     let headerContent;
@@ -66,7 +69,7 @@ export default function Header({ pid, title, lastPid }:{ pid:string, title:strin
                                 "aspect-square rounded-full cursor-pointer",
                                 "duration-150 hover:bg-base-300 active:scale-90"
                             )} onClick={() => {
-
+                                changePage(lastPid, pid);
                             }}>
                                 <IoChevronBackOutline className="size-4 text-base-content" />
                             </button>

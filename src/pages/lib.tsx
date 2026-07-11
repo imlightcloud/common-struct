@@ -1,5 +1,5 @@
 import SideNavBtn from "@/component/SideNavBtn";
-import { setPanelContent } from "@/context";
+import { setPanelContent, navigatePage, awaitSideLayout, hideBody, setBodyContent } from "@/context";
 import { motion } from "motion/react";
 
 export async function changePage(pid:string, currentPid:string){
@@ -7,46 +7,58 @@ export async function changePage(pid:string, currentPid:string){
         return;
     }
     const pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
-    // console.log(pageDefinition.title); 确认：可以获取到
+
+    navigatePage(pid, pageDefinition.title);
 
     let panelContent;
+    let spring = false;
     switch(pageDefinition.panel.mode){
         case "hide":
             panelContent = <></>;
             break;
-        
+
         case "custom":
-            panelContent = pageDefinition.panel.content;
+            panelContent = <div className="px-6 py-4">{pageDefinition.panel.content}</div>;
+            spring = true;
             break;
 
         case "list":
-            panelContent = list_to_component(pageDefinition.panel.content, currentPid);
+            panelContent = <div className="py-4 pr-6">{list_to_component(pageDefinition.panel.content, pid)}</div>;
             break;
 
         default:
             panelContent = pageDefinition.panel.content;
     }
 
-    setPanelContent(panelContent);
-
+    setPanelContent(panelContent, spring);
+    hideBody();
+    await awaitSideLayout();
+    setBodyContent(pageDefinition.body);
 }
+
 function list_to_component(list:any, currentPid:string){
     let key = 0;
     const elements: React.ReactNode[] = [];
     const stagger = 0.06;
+    const animDuration = 0.12;
+    const initialDelay = 0.08;
 
-    for (const item of (list.default || [])) {
-        elements.push(
+    function itemEl(item:any) {
+        return (
             <motion.div
                 key={key}
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.15 + key * stagger }}
-                exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.15 } }}
+                transition={{ delay: initialDelay + key * stagger, duration: animDuration }}
+                exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
             >
                 <SideNavBtn to={item.pid} title={item.title} icon={item.icon} currentPid={currentPid} />
             </motion.div>
         );
+    }
+
+    for (const item of (list.default || [])) {
+        elements.push(itemEl(item));
         key++;
     }
 
@@ -56,8 +68,8 @@ function list_to_component(list:any, currentPid:string){
                 key={key}
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.15 + key * stagger }}
-                exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.15 } }}
+                transition={{ delay: initialDelay + key * stagger, duration: animDuration }}
+                exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
             >
                 <p className="ml-5 mt-4 mb-1 text-base-content/60 text-xs">{group.column}</p>
             </motion.div>
@@ -65,17 +77,7 @@ function list_to_component(list:any, currentPid:string){
         key++;
 
         for (const item of (group.list || [])) {
-            elements.push(
-                <motion.div
-                    key={key}
-                    initial={{ x: -10, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.15 + key * stagger }}
-                    exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.15 } }}
-                >
-                    <SideNavBtn to={item.pid} title={item.title} icon={item.icon} currentPid={currentPid} />
-                </motion.div>
-            );
+            elements.push(itemEl(item));
             key++;
         }
     }
