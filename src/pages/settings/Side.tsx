@@ -2,8 +2,8 @@ const list = {
     default: [
         {
             icon: <></>,
-          	title: "Home",
-            pid: "homePage"
+          	title: "setting",
+            pid: "settings"
         }
     ],
     custom: [

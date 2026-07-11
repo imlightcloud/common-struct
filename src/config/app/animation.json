@@ -2,5 +2,45 @@
     "displayName": "动画设置",
     "description": "动画参数设置项集合",
     "config": {
+        "globalSpeed": {
+            "display": "全局速度",
+            "description": "所有动画速度倍数（1=正常，2=两倍速）",
+            "value": "1"
+        },
+        "sideExit": {
+            "display": "侧栏退出",
+            "description": "SidePanel 退出动画时长（秒）",
+            "value": "0.12"
+        },
+        "contentDelay": {
+            "display": "内容延迟",
+            "description": "内容入场前等待（秒）",
+            "value": "0.08"
+        },
+        "contentDuration": {
+            "display": "内容入场",
+            "description": "单个内容元素入场动画时长（秒）",
+            "value": "0.12"
+        },
+        "stagger": {
+            "display": "逐项间隔",
+            "description": "列表项逐个出现的间隔（秒）",
+            "value": "0.06"
+        },
+        "layoutDuration": {
+            "display": "布局过渡",
+            "description": "SidePanel 宽度过渡时长（秒）",
+            "value": "0.2"
+        },
+        "bodyFade": {
+            "display": "Body 淡入",
+            "description": "Body 区域淡入动画时长（秒）",
+            "value": "0.15"
+        },
+        "bodyY": {
+            "display": "Body 子元素位移",
+            "description": "Body 子元素入场从下方滑入距离（px）",
+            "value": "14"
+        }
     }
 }

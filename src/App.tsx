@@ -1,13 +1,25 @@
-import { AppProviders } from "./context";
+import { AppProviders, usePage } from "./context";
 import { getInternalConfig } from "./config/lib";
+import { loadAnimConfig } from "./config/animation";
 import Background from "./layout/Background";
 import Header from "./layout/Header";
 import SidePanel from "./layout/SidePanel";
 import { AnimatePresence } from "motion/react";
 import { BodyContainer, usePanelContent } from "./context";
+import { useState, useEffect } from "react";
+import { changePage } from "./pages/lib";
 
 function AppContent() {
   const panelContent = usePanelContent();
+  const { pid } = usePage();
+
+  useEffect(() => {
+    if (!pid) {
+      const firstPage = (getInternalConfig("router.fixedPages") as Array<{pid:string}>)[0].pid;
+      changePage(firstPage, '');
+    }
+  }, [pid]);
+
   return (
     <Background>
       <Header />
@@ -25,6 +37,9 @@ function AppContent() {
 }
 
 export default function App() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { loadAnimConfig().then(() => setReady(true)); }, []);
+  if (!ready) { return null; }
   return (
     <AppProviders>
       <AppContent />

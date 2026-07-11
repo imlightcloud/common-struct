@@ -1,14 +1,17 @@
 import SideNavBtn from "@/component/SideNavBtn";
-import { setPanelContent, navigatePage, awaitSideLayout, hideBody, setBodyContent } from "@/context";
+import { setPanelContent, navigatePage, awaitSideLayout, hideBody, setBodyContent, getCurrentPid } from "@/context";
 import { motion } from "motion/react";
+import { anim, loadAnimConfig } from "@/config/animation";
 
-export async function changePage(pid:string, currentPid:string){
-    if(pid === currentPid){
-        return;
-    }
+export async function changePage(pid:string, currentPid?:string){
+    const cur = currentPid ?? getCurrentPid();
+    await loadAnimConfig();
+    const same = pid === cur;
     const pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
 
-    navigatePage(pid, pageDefinition.title);
+    if (!same) {
+        navigatePage(pid, pageDefinition.title);
+    }
 
     let panelContent;
     let spring = false;
@@ -30,6 +33,11 @@ export async function changePage(pid:string, currentPid:string){
             panelContent = pageDefinition.panel.content;
     }
 
+    if (same) {
+        setBodyContent(pageDefinition.body);
+        return;
+    }
+
     setPanelContent(panelContent, spring);
     hideBody();
     await awaitSideLayout();
@@ -39,9 +47,9 @@ export async function changePage(pid:string, currentPid:string){
 function list_to_component(list:any, currentPid:string){
     let key = 0;
     const elements: React.ReactNode[] = [];
-    const stagger = 0.06;
-    const animDuration = 0.12;
-    const initialDelay = 0.08;
+    const stagger = anim.stagger;
+    const animDuration = anim.contentDuration;
+    const initialDelay = anim.contentDelay;
 
     function itemEl(item:any) {
         return (
@@ -71,7 +79,7 @@ function list_to_component(list:any, currentPid:string){
                 transition={{ delay: initialDelay + key * stagger, duration: animDuration }}
                 exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
             >
-                <p className="ml-5 mt-4 mb-1 text-base-content/60 text-xs">{group.column}</p>
+                <p className="ml-2.5 mt-4 mb-1 text-base-content/60 text-xs">{group.column}</p>
             </motion.div>
         );
         key++;

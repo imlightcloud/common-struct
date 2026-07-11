@@ -1,7 +1,6 @@
 import { createContext, ReactNode, useContext, useState, useRef, useEffect } from 'react';
 import { motion, useAnimate, animate as motionAnimate } from 'motion/react';
-
-export const ANIMATION_SPEED = 3.5;
+import { anim } from '@/config/animation';
 
 // ========== Panel Exit Signal ==========
 
@@ -29,9 +28,9 @@ export function setPanelContent(content: ReactNode, spring?: boolean) {
             key={++_panelKey}
             {...(spring ? {
                 initial: { opacity: 0, scale: 0.8 },
-                animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 150, damping: 18, delay: 0.08 } },
+                animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 25, delay: anim.contentDelay } },
             } : {})}
-            exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.12 } }}
+            exit={{ opacity: 0, scale: 0.6, transition: { duration: anim.sideExit } }}
             onAnimationComplete={() => {
                 if (_isExiting) {
                     _isExiting = false;
@@ -72,8 +71,15 @@ const PageContext = createContext<PageState>({ pid: '', lastPid: '', title: '' }
 
 let _navigate: ((pid: string, title: string) => void) = () => {};
 
+let _currentPid = '';
+
 export function navigatePage(pid: string, title: string) {
     _navigate(pid, title);
+    _currentPid = pid;
+}
+
+export function getCurrentPid() {
+    return _currentPid;
 }
 
 export function usePage() {
@@ -81,7 +87,7 @@ export function usePage() {
 }
 
 export function PageProvider({ children }: { children: ReactNode }) {
-    const [page, setPage] = useState<PageState>({ pid: 'home', lastPid: 'home', title: 'HomePage' });
+    const [page, setPage] = useState<PageState>({ pid: '', lastPid: '', title: '' });
     _navigate = (pid, title) => {
         setPage(prev => ({ pid, lastPid: prev.pid, title }));
     };
@@ -120,7 +126,7 @@ export function BodyProvider({ children }: { children: ReactNode }) {
 export function hideBody() {
     const el = document.getElementById('Body');
     if (el && _bodyAnimateFn) {
-        _bodyAnimateFn(el, { opacity: 0 }, { duration: 0.08 });
+        _bodyAnimateFn(el, { opacity: 0 }, { duration: anim.contentDelay });
     }
 }
 
@@ -143,12 +149,12 @@ export function BodyContainer() {
             const els = container.querySelectorAll<HTMLElement>(':scope > *');
             els.forEach(c => { c.style.opacity = '0'; });
 
-            await animateFn(scope.current, { opacity: 1 }, { duration: 0.15 });
+            await animateFn(scope.current, { opacity: 1 }, { duration: anim.bodyFade });
 
             for (let i = 0; i < els.length; i++) {
-                await motionAnimate(els[i],
-                    { y: [3, 0], opacity: [0, 1] },
-                    { duration: 0.1 }
+                motionAnimate(els[i],
+                    { y: [anim.bodyY, 0], opacity: [0, 1] },
+                    { type: "spring", visualDuration: 0.2, bounce: 0.3, delay: i * 0.08 }
                 );
             }
         };
