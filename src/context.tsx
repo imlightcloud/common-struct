@@ -35,6 +35,7 @@ export function setPanelContent(content: ReactNode, spring?: boolean) {
                 if (_isExiting) {
                     _isExiting = false;
                     notifyPanelExit();
+                    _resolveSideLayout?.();
                 }
             }}
         >
