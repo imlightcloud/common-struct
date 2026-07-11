@@ -1,0 +1,140 @@
+import { AC, getInternalConfig } from "@/config/lib";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import clsx from "clsx";
+import { useState } from "react";
+import { FiMinus } from "react-icons/fi";
+import { IoChevronBackOutline, IoClose } from "react-icons/io5";
+import { AnimatePresence, motion } from "motion/react";
+import QuickBtn from "@/component/QiuckBtn";
+const SHOW_DEBUG = false;
+
+export default function Header({ pid, title, lastPid }:{ pid:string, title:string, lastPid:string }){
+    const currentWindow = getCurrentWindow();
+    const [testFixed, setTestFixed] = useState(false);
+    let headerContent;
+    const realFixed = (getInternalConfig("router.fixedPages") as Array<{pid:string}>).some(p => p.pid === pid);
+    const displayedAsFixed = testFixed ? !realFixed : realFixed;
+    if(displayedAsFixed){ //默认页面
+        headerContent = <motion.div data-tauri-drag-region className="flex-1 select-none flex items-center"
+                            initial={{
+                                opacity: 0,
+                                x: 10
+                            }}
+                            animate={{
+                                opacity: 1,
+                                x: 0
+                            }}
+                            exit={{
+                                opacity: 0,
+                                x: -20
+                            }}
+                            transition={{
+                                duration: 0.1
+                            }}
+                            key="DefaultHeader"
+                        >
+                            <h1 className="text-base-content text-lg ml-2" data-tauri-drag-region>{ getInternalConfig("basics.displayName") }</h1>
+                            <div className="flex items-center justify-center flex-1 gap-1" data-tauri-drag-region>
+                                { getInternalConfig("router.fixedPages").slice(0,4).map((item:any, key:any) => (
+                                    <QuickBtn to={ item.pid } currentPid={ pid } key={ key }>
+                                        { item.icon }{ item.title }
+                                    </QuickBtn>
+                                )) }
+                            </div>
+                        </motion.div>;
+    }else{
+        headerContent = <motion.div data-tauri-drag-region className="flex-1 flex items-center gap-2 overflow-hidden select-none"
+                            initial={{
+                                opacity: 0,
+                                x: 10
+                            }}
+                            animate={{
+                                opacity: 1,
+                                x: 0
+                            }}
+                            exit={{
+                                opacity: 0,
+                                x: -20
+                            }}
+                            transition={{
+                                duration: 0.1
+                            }}
+                            key="TitleHeader"
+                        >
+                            <button className={clsx(
+                                "flex items-center justify-center p-1",
+                                "aspect-square rounded-full cursor-pointer",
+                                "duration-150 hover:bg-base-300 active:scale-90"
+                            )} onClick={() => {
+
+                            }}>
+                                <IoChevronBackOutline className="size-4 text-base-content" />
+                            </button>
+                            <h1 data-tauri-drag-region className="text-lg text-base-content">{ title }</h1>
+                        </motion.div>;
+    }
+    return (
+        <div id="header" data-tauri-drag-region className={clsx(
+            "h-14 rounded-t-lg",
+            "bg-base-200 text-base-content",
+            "px-4 flex items-center"
+        )}>
+            
+            <AnimatePresence mode="wait" initial={false}>
+                { headerContent }
+            </AnimatePresence>
+
+            <div data-tauri-drag-region className="flex items-center"> { /* Operation Button Group */ }
+                <button className={clsx(
+                    "flex items-center justify-center p-1",
+                    "aspect-square rounded-full cursor-pointer",
+                    "duration-150 hover:bg-base-300 active:scale-90"
+                )} onClick={() => {
+                    currentWindow.minimize();
+                }}>
+                    <FiMinus className="size-5 text-base-content" />
+                </button>
+
+                <button className={clsx(
+                    "flex items-center justify-center p-1",
+                    "aspect-square rounded-full cursor-pointer",
+                    "duration-150 hover:bg-base-300 active:scale-90"
+                )} onClick={ handleClose }>
+                    <IoClose className="size-5 text-base-content" />
+                </button>
+            </div>
+            <dialog id="sure_to_close" className="modal">
+                <div className="modal-box">
+                    <h3 className="font-bold text-lg">Sure to close?</h3>
+                    <p className="py-4">Press the Sure button to close the window.</p>
+                    <div className="modal-action">
+                    <form method="dialog" className="flex gap-2">
+                        <button className="btn">Cancel</button>
+                        <button className="btn btn-error text-error-content" onClick={() => {
+                            currentWindow.close();
+                        }}>Sure</button>
+                    </form>
+                    </div>
+                </div>
+            </dialog>
+            {SHOW_DEBUG && <button className="btn btn-xs btn-outline text-base-content" onClick={() => {
+                setTestFixed(v => !v);
+            }}>
+                {displayedAsFixed ? "测试：固定页" : "测试：普通页"}
+            </button>}
+        </div>
+    );
+
+    async function handleClose(){
+        if(await new AC().get("basics.askSureToClose")){
+            const dialog = document.getElementById('sure_to_close');
+            if (dialog && dialog instanceof HTMLDialogElement) {
+                dialog.showModal();
+            } else {
+                currentWindow.close();
+            }
+        }else{
+            currentWindow.close();
+        }
+    }
+}

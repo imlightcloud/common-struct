@@ -1,0 +1,21 @@
+{
+    "displayName": "基础设置",
+    "description": "应用程序的基础设置项集合",
+    "config": {
+        "displayAppName": {
+            "display": "应用名称",
+            "description": "自定义应用名称",
+            "value": "我的程序"
+        },
+        "displayFooter": {
+            "display": "自定义页脚",
+            "description": "自定义页脚信息，在屏幕右下角展示",
+            "value": "我的程序"
+        },
+        "askSureToClose": {
+            "display": "关闭时询问",
+            "description": "在点击关闭按钮的时候，询问是否关闭程序",
+            "value": false
+        }
+    }
+}
