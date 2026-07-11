@@ -15,7 +15,7 @@
         "contentDelay": {
             "display": "内容延迟",
             "description": "内容入场前等待（秒）",
-            "value": "0.08"
+            "value": "0.12"
         },
         "contentDuration": {
             "display": "内容入场",

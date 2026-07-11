@@ -25,7 +25,7 @@ function AppContent() {
       <Header />
       <div className="flex h-full rounded-b-lg">
         <SidePanel>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             { panelContent }
           </AnimatePresence>
         </SidePanel>

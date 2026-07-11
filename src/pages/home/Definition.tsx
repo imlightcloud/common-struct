@@ -1,3 +1,5 @@
+import { changePage } from "../lib";
+
 const page = {
     title: "主页",
     panel: {
@@ -7,6 +9,11 @@ const page = {
     body: <>
         <div className="m-4 bg-base-100 shadow-lg rounded-lg p-4 mb-4">
             A
+            <button className="btn btn-primary" onClick={() => {
+                changePage("test");
+            }}>
+                Test
+            </button>
         </div>
         <div className="m-4 bg-base-100 shadow-lg rounded-lg p-4 mb-4">
             B

@@ -25,6 +25,7 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
 
     let panelContent;
     let spring = false;
+    let exitScale: boolean | undefined = undefined;
     switch(pageDefinition.panel.mode){
         case "hide":
             panelContent = <></>;
@@ -37,14 +38,15 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
 
         case "list":
             panelContent = <div className="py-4 pr-6">{list_to_component(pageDefinition.panel.content)}</div>;
+            exitScale = false;
             break;
 
         default:
             panelContent = pageDefinition.panel.content;
     }
 
-    setPanelContent(panelContent, spring);
-    hideBody();
+    await hideBody();
+    setPanelContent(panelContent, spring, exitScale);
     await awaitSideLayout();
     setBodyContent(pageDefinition.body);
 }
@@ -52,9 +54,9 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
 function list_to_component(list:any){
     let key = 0;
     const elements: React.ReactNode[] = [];
-    const stagger = anim.stagger;
+    const exitDuration = anim.sideExit + 0.05;
     const animDuration = anim.contentDuration;
-    const initialDelay = anim.contentDelay;
+    const stagger = anim.stagger;
 
     function itemEl(item:any) {
         return (
@@ -62,7 +64,7 @@ function list_to_component(list:any){
                 key={key}
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: initialDelay + key * stagger, duration: animDuration }}
+                transition={{ delay: exitDuration + key * stagger, duration: animDuration }}
                 exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
             >
                 <SideNavBtn to={item.pid} title={item.title} icon={item.icon} />
@@ -81,7 +83,7 @@ function list_to_component(list:any){
                 key={key}
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: initialDelay + key * stagger, duration: animDuration }}
+                transition={{ delay: exitDuration + key * stagger, duration: animDuration }}
                 exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
             >
                 <p className="ml-2.5 mt-4 mb-1 text-base-content/60 text-xs">{group.column}</p>

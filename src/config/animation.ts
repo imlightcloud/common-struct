@@ -5,7 +5,7 @@ type AnimKeys = 'globalSpeed' | 'sideExit' | 'contentDelay' | 'contentDuration' 
 const defaults: Record<AnimKeys, number> = {
     globalSpeed: 1,
     sideExit: 0.12,
-    contentDelay: 0.08,
+    contentDelay: 0.12,
     contentDuration: 0.12,
     stagger: 0.06,
     layoutDuration: 0.2,

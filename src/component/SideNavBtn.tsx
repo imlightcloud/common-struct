@@ -9,7 +9,8 @@ export default function SideNavBtn({ to, icon, title }:{ to:string, icon:any, ti
         <button className={ clsx(
               "flex items-center gap-1 text-base-content justify-content w-full",
               "duration-150",
-              "py-0.5 text-sm pr-8 rounded-md"
+              "py-0.5 text-sm pr-8 rounded-md",
+              "cursor-pointer"
             ) }
             onClick={() => {
                 changePage(to, false);

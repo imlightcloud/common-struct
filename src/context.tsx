@@ -21,21 +21,23 @@ function notifyPanelExit() {
 let _setPanel: (content: ReactNode) => void = () => {};
 let _panelKey = 0;
 
-export function setPanelContent(content: ReactNode, spring?: boolean) {
+export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?: boolean) {
     _isExiting = true;
     _setPanel(
         <motion.div
             key={++_panelKey}
             {...(spring ? {
                 initial: { opacity: 0, scale: 0.8 },
-                animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 25, delay: anim.contentDelay } },
+                animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 25, delay: anim.sideExit + 0.05 } },
             } : {})}
-            exit={{ opacity: 0, scale: 0.6, transition: { duration: anim.sideExit } }}
+            exit={exitScale === false
+                ? { opacity: 0, transition: { duration: anim.sideExit } }
+                : { opacity: 0, scale: 0.6, transition: { duration: anim.sideExit } }
+            }
             onAnimationComplete={() => {
                 if (_isExiting) {
                     _isExiting = false;
                     notifyPanelExit();
-                    _resolveSideLayout?.();
                 }
             }}
         >
@@ -124,10 +126,10 @@ export function BodyProvider({ children }: { children: ReactNode }) {
     );
 }
 
-export function hideBody() {
+export async function hideBody() {
     const el = document.getElementById('Body');
     if (el && _bodyAnimateFn) {
-        _bodyAnimateFn(el, { opacity: 0 }, { duration: anim.contentDelay });
+        await _bodyAnimateFn(el, { opacity: 0 }, { duration: anim.contentDelay });
     }
 }
 

@@ -1,16 +1,10 @@
 import clsx from "clsx";
 import { motion } from "motion/react";
-import { ReactNode, useState, useEffect } from "react";
-import { onSideLayoutComplete, subscribeToPanelExit } from "@/context";
+import { ReactNode } from "react";
+import { onSideLayoutComplete } from "@/context";
 import { anim } from "@/config/animation";
 
 export default function SidePanel({ children }: { children: string | ReactNode }) {
-    const [, force] = useState(0);
-
-    useEffect(() => {
-        return subscribeToPanelExit(() => force(n => n + 1));
-    }, []);
-
     return (
         <motion.div
             className={clsx(
