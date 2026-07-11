@@ -12,7 +12,7 @@ export default function SidePanel({ children }: { children: string | ReactNode }
                 "shadow-[3px_0_8px_-4px_rgba(0,0,0,0.08)]",
                 width
             )}
-            style={{ transitionDuration: `${anim.layoutDuration}s`, transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+            style={{ transitionDuration: `${anim.layoutDuration}s`, transitionTimingFunction: anim.sideEase }}
         >
             {children}
         </div>

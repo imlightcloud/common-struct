@@ -41,6 +41,81 @@
             "display": "Body 子元素位移",
             "description": "Body 子元素入场从下方滑入距离（px）",
             "value": "14"
+        },
+        "panelSpringStiffness": {
+            "display": "Panel弹性刚度",
+            "description": "SidePanel自定义内容入场的spring刚度",
+            "value": "300"
+        },
+        "panelSpringDamping": {
+            "display": "Panel弹性阻尼",
+            "description": "SidePanel自定义内容入场的spring阻尼",
+            "value": "25"
+        },
+        "panelEntryScale": {
+            "display": "Panel入场缩放",
+            "description": "SidePanel自定义内容入场的初始缩放值（1=原始大小）",
+            "value": "0.8"
+        },
+        "panelExitScale": {
+            "display": "Panel退场缩放",
+            "description": "SidePanel内容退场时的缩放值（1=不缩放）",
+            "value": "0.6"
+        },
+        "panelEntryDelayBuffer": {
+            "display": "Panel入场延迟缓冲",
+            "description": "Panel内容入场延迟的额外缓冲（秒）",
+            "value": "0.05"
+        },
+        "bodySpringDuration": {
+            "display": "Body弹性时长",
+            "description": "Body子元素入场spring的视觉时长（秒）",
+            "value": "0.2"
+        },
+        "bodySpringBounce": {
+            "display": "Body弹性弹跳",
+            "description": "Body子元素入场spring的弹跳系数",
+            "value": "0.3"
+        },
+        "bodyStagger": {
+            "display": "Body逐项延迟",
+            "description": "Body子元素逐个出现的间隔（秒）",
+            "value": "0.08"
+        },
+        "bodyStartDelay": {
+            "display": "Body启动延迟",
+            "description": "Body动画启动前的固定延迟（秒）",
+            "value": "0.02"
+        },
+        "itemExitDuration": {
+            "display": "列表项退场",
+            "description": "列表项退出动画时长（秒）",
+            "value": "0.1"
+        },
+        "itemEntryDelayBuffer": {
+            "display": "列表项入场延迟缓冲",
+            "description": "列表项入场延迟的额外缓冲（秒）",
+            "value": "0.05"
+        },
+        "sideLayoutBuffer": {
+            "display": "侧栏布局缓冲",
+            "description": "侧栏布局完成等待的缓冲时间（秒）",
+            "value": "0.05"
+        },
+        "sideWidthDelay": {
+            "display": "侧栏宽度延迟",
+            "description": "SidePanel内容退场开始后，延迟多久再开始宽度过渡（秒）",
+            "value": "0.155"
+        },
+        "headerDuration": {
+            "display": "标题切换",
+            "description": "Header标题切换动画时长（秒）",
+            "value": "0.1"
+        },
+        "sideEase": {
+            "display": "侧栏缓动",
+            "description": "SidePanel宽度过渡的CSS缓动曲线",
+            "value": "cubic-bezier(0.16, 1, 0.3, 1)"
         }
     }
 }

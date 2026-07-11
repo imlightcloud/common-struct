@@ -21,22 +21,21 @@ function notifyPanelExit() {
 let _setPanel: (content: ReactNode) => void = () => {};
 let _setPanelWidth: (width: string) => void = () => {};
 let _panelKey = 0;
+let _widthTimeout: ReturnType<typeof setTimeout> | null = null;
 
-export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?: boolean, width?: string) {
+export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?: boolean, width?: string, immediate?: boolean) {
     _isExiting = true;
-    if (width !== undefined) {
-        _setPanelWidth(width);
-    }
+    if (_widthTimeout) { clearTimeout(_widthTimeout); _widthTimeout = null; }
     _setPanel(
         <motion.div
             key={++_panelKey}
             {...(spring ? {
-                initial: { opacity: 0, scale: 0.8 },
-                animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 25, delay: anim.sideExit + 0.05 } },
+                initial: { opacity: 0, scale: anim.panelEntryScale },
+                animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: anim.panelSpringStiffness, damping: anim.panelSpringDamping, delay: anim.sideExit + anim.panelEntryDelayBuffer } },
             } : {})}
             exit={exitScale === false
                 ? { opacity: 0, transition: { duration: anim.sideExit } }
-                : { opacity: 0, scale: 0.6, transition: { duration: anim.sideExit } }
+                : { opacity: 0, scale: anim.panelExitScale, transition: { duration: anim.sideExit } }
             }
             onAnimationComplete={() => {
                 if (_isExiting) {
@@ -48,6 +47,16 @@ export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?
             {content}
         </motion.div>
     );
+    if (width !== undefined) {
+        if (immediate) {
+            _setPanelWidth(width);
+        } else {
+            _widthTimeout = setTimeout(() => {
+                _widthTimeout = null;
+                _setPanelWidth(width);
+            }, anim.sideWidthDelay * 1000);
+        }
+    }
 }
 
 // Panel content context
@@ -164,7 +173,7 @@ export function BodyContainer() {
         if (!container) return;
 
         const run = async () => {
-            await new Promise(r => setTimeout(r, 20));
+            await new Promise(r => setTimeout(r, anim.bodyStartDelay * 1000));
             const els = container.querySelectorAll<HTMLElement>(':scope > *');
             els.forEach(c => { c.style.opacity = '0'; });
 
@@ -173,7 +182,7 @@ export function BodyContainer() {
             for (let i = 0; i < els.length; i++) {
                 motionAnimate(els[i],
                     { y: [anim.bodyY, 0], opacity: [0, 1] },
-                    { type: "spring", visualDuration: 0.2, bounce: 0.3, delay: i * 0.08 }
+                    { type: "spring", visualDuration: anim.bodySpringDuration, bounce: anim.bodySpringBounce, delay: i * anim.bodyStagger }
                 );
             }
         };
@@ -193,7 +202,7 @@ export function BodyContainer() {
 
 export function awaitSideLayout(): Promise<void> {
     return new Promise(resolve => {
-        setTimeout(resolve, anim.sideExit * 1000 + 50);
+        setTimeout(resolve, (anim.sideExit + anim.sideLayoutBuffer) * 1000);
     });
 }
 

@@ -9,6 +9,8 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
     const same = pid === cur;
     const pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
 
+    const isInitial = !cur;
+
     if (!same) {
         navigatePage(pid, pageDefinition.title);
     }
@@ -45,6 +47,12 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
             panelContent = pageDefinition.panel.content;
     }
 
+    if (isInitial) {
+        setPanelContent(panelContent, spring, exitScale, pageDefinition.panel.width, true);
+        setBodyContent(pageDefinition.body);
+        return;
+    }
+
     await hideBody();
     setPanelContent(panelContent, spring, exitScale, pageDefinition.panel.width);
     await awaitSideLayout();
@@ -54,7 +62,7 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
 function list_to_component(list:any){
     let key = 0;
     const elements: React.ReactNode[] = [];
-    const exitDuration = anim.sideExit + 0.05;
+    const exitDuration = anim.sideExit + anim.itemEntryDelayBuffer;
     const animDuration = anim.contentDuration;
     const stagger = anim.stagger;
 
@@ -65,7 +73,7 @@ function list_to_component(list:any){
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: exitDuration + key * stagger, duration: animDuration }}
-                exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                exit={{ opacity: 0, transition: { duration: anim.itemExitDuration } }}
             >
                 <SideNavBtn to={item.pid} title={item.title} icon={item.icon} />
             </motion.div>
@@ -84,7 +92,7 @@ function list_to_component(list:any){
                 initial={{ x: -10, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: exitDuration + key * stagger, duration: animDuration }}
-                exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                exit={{ opacity: 0, transition: { duration: anim.itemExitDuration } }}
             >
                 <p className="ml-2.5 mt-4 mb-1 text-base-content/60 text-xs">{group.column}</p>
             </motion.div>

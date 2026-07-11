@@ -3,11 +3,12 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import clsx from "clsx";
 import { useState } from "react";
 import { FiMinus } from "react-icons/fi";
-import { IoChevronBackOutline, IoClose } from "react-icons/io5";
+import { IoChevronBackOutline, IoClose, IoRefresh } from "react-icons/io5";
 import { AnimatePresence, motion } from "motion/react";
 import QuickBtn from "@/component/QiuckBtn";
 import { usePage } from "@/context";
 import { changePage } from "@/pages/lib";
+import { anim } from "@/config/animation";
 const SHOW_DEBUG = false;
 
 export default function Header(){
@@ -32,7 +33,7 @@ export default function Header(){
                                 x: -20
                             }}
                             transition={{
-                                duration: 0.1
+                                duration: anim.headerDuration
                             }}
                             key="DefaultHeader"
                         >
@@ -60,7 +61,7 @@ export default function Header(){
                                 x: -20
                             }}
                             transition={{
-                                duration: 0.1
+                                duration: anim.headerDuration
                             }}
                             key="TitleHeader"
                         >
@@ -92,6 +93,14 @@ export default function Header(){
                     "flex items-center justify-center p-1",
                     "aspect-square rounded-full cursor-pointer",
                     "duration-150 hover:bg-base-300 active:scale-90"
+                )} onClick={ handleRefresh }>
+                    <IoRefresh className="size-5 text-base-content" />
+                </button>
+
+                <button className={clsx(
+                    "flex items-center justify-center p-1",
+                    "aspect-square rounded-full cursor-pointer",
+                    "duration-150 hover:bg-base-300 active:scale-90"
                 )} onClick={() => {
                     currentWindow.minimize();
                 }}>
@@ -106,6 +115,20 @@ export default function Header(){
                     <IoClose className="size-5 text-base-content" />
                 </button>
             </div>
+            <dialog id="sure_to_refresh" className="modal">
+                <div className="modal-box">
+                    <h3 className="font-bold text-lg">Sure to refresh?</h3>
+                    <p className="py-4">Press the Sure button to refresh the page.</p>
+                    <div className="modal-action">
+                    <form method="dialog" className="flex gap-2">
+                        <button className="btn">Cancel</button>
+                        <button className="btn btn-warning text-warning-content" onClick={() => {
+                            location.reload();
+                        }}>Sure</button>
+                    </form>
+                    </div>
+                </div>
+            </dialog>
             <dialog id="sure_to_close" className="modal">
                 <div className="modal-box">
                     <h3 className="font-bold text-lg">Sure to close?</h3>
@@ -127,6 +150,19 @@ export default function Header(){
             </button>}
         </div>
     );
+
+    async function handleRefresh(){
+        if(await new AC().get("basics.askSureToRefresh")){
+            const dialog = document.getElementById('sure_to_refresh');
+            if (dialog && dialog instanceof HTMLDialogElement) {
+                dialog.showModal();
+            } else {
+                location.reload();
+            }
+        }else{
+            location.reload();
+        }
+    }
 
     async function handleClose(){
         if(await new AC().get("basics.askSureToClose")){
