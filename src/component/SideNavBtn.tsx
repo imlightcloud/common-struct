@@ -2,6 +2,7 @@ import { usePage } from "@/context";
 import { changePage } from "@/pages/lib";
 import clsx from "clsx";
 import { motion } from "motion/react";
+import { anim } from "@/config/animation";
 
 export default function SideNavBtn({ to, icon, title }:{ to:string, icon:any, title:any }){
     const { pid } = usePage();
@@ -15,7 +16,14 @@ export default function SideNavBtn({ to, icon, title }:{ to:string, icon:any, ti
             onClick={() => {
                 changePage(to, false);
             }}>
-            { (to === pid)?<motion.div className="w-1 bg-base-300 h-5 mr-0.5" layoutId="sideNavLine"></motion.div>:<div className="w-1 rounded-lg h-5 mr-0.5"></div> }
+            { (to === pid)
+                ? <motion.div
+                    className="w-1 bg-base-300 h-5 mr-0.5"
+                    layoutId="sideNavLine"
+                    transition={{ layout: { type: "spring", stiffness: anim.navLineStiffness, damping: anim.navLineDamping, mass: anim.navLineMass } }}
+                  />
+                : <div className="w-1 rounded-lg h-5 mr-0.5" />
+            }
             { icon }
             { title }
         </button>

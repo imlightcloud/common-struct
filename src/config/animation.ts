@@ -22,6 +22,9 @@ type AnimKeys =
     | 'itemEntryDelayBuffer'
     | 'sideLayoutBuffer'
     | 'sideWidthDelay'
+    | 'navLineStiffness'
+    | 'navLineDamping'
+    | 'navLineMass'
     | 'headerDuration'
     | 'sideEase';
 
@@ -47,6 +50,9 @@ const defaults: Record<AnimKeys, number | string> = {
     itemEntryDelayBuffer: 0.05,
     sideLayoutBuffer: 0.05,
     sideWidthDelay: 0.08,
+    navLineStiffness: 650,
+    navLineDamping: 25,
+    navLineMass: 0.5,
     headerDuration: 0.1,
     sideEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
 };
@@ -94,6 +100,9 @@ export const anim = {
     get itemEntryDelayBuffer()  { return Number(values.itemEntryDelayBuffer) / speed(); },
     get sideLayoutBuffer()      { return Number(values.sideLayoutBuffer) / speed(); },
     get sideWidthDelay()        { return Number(values.sideWidthDelay) / speed(); },
+    get navLineStiffness()      { return Number(values.navLineStiffness); },
+    get navLineDamping()        { return Number(values.navLineDamping); },
+    get navLineMass()           { return Number(values.navLineMass); },
     get headerDuration()        { return Number(values.headerDuration) / speed(); },
     get sideEase()              { return String(values.sideEase); },
 };

@@ -116,6 +116,21 @@
             "display": "侧栏缓动",
             "description": "SidePanel宽度过渡的CSS缓动曲线",
             "value": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        "navLineStiffness": {
+            "display": "导航指示器刚度",
+            "description": "SideNav导航指示器layout动画的spring刚度",
+            "value": "650"
+        },
+        "navLineDamping": {
+            "display": "导航指示器阻尼",
+            "description": "SideNav导航指示器layout动画的spring阻尼",
+            "value": "25"
+        },
+        "navLineMass": {
+            "display": "导航指示器质量",
+            "description": "SideNav导航指示器layout动画的spring质量",
+            "value": "0.65"
         }
     }
 }
