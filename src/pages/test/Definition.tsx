@@ -2,6 +2,7 @@ const page = {
     title: "测试页",
     panel: {
         mode: "hide",
+        width: "w-0",
         content: <>Hello Panel</>
     },
     body: <>

@@ -19,10 +19,14 @@ function notifyPanelExit() {
 // ========== Panel (SidePanel) State ==========
 
 let _setPanel: (content: ReactNode) => void = () => {};
+let _setPanelWidth: (width: string) => void = () => {};
 let _panelKey = 0;
 
-export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?: boolean) {
+export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?: boolean, width?: string) {
     _isExiting = true;
+    if (width !== undefined) {
+        _setPanelWidth(width);
+    }
     _setPanel(
         <motion.div
             key={++_panelKey}
@@ -46,18 +50,30 @@ export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?
     );
 }
 
+// Panel content context
 const PanelContext = createContext<ReactNode>(null as unknown as ReactNode);
 
 export function usePanelContent() {
     return useContext(PanelContext);
 }
 
+// Panel width context
+const PanelWidthContext = createContext<string>("");
+
+export function usePanelWidth() {
+    return useContext(PanelWidthContext);
+}
+
 export function PanelProvider({ children }: { children: ReactNode }) {
     const [panelContent, _setPanelState] = useState<ReactNode>(<></>);
+    const [panelWidth, _setPanelWidthState] = useState<string>("");
     _setPanel = _setPanelState;
+    _setPanelWidth = _setPanelWidthState;
     return (
         <PanelContext.Provider value={panelContent}>
-            {children}
+            <PanelWidthContext.Provider value={panelWidth}>
+                {children}
+            </PanelWidthContext.Provider>
         </PanelContext.Provider>
     );
 }
@@ -175,14 +191,10 @@ export function BodyContainer() {
 
 // ========== SidePanel Layout Complete Signal ==========
 
-let _resolveSideLayout: (() => void) | null = null;
-
 export function awaitSideLayout(): Promise<void> {
-    return new Promise(resolve => { _resolveSideLayout = resolve; });
-}
-
-export function onSideLayoutComplete() {
-    _resolveSideLayout?.();
+    return new Promise(resolve => {
+        setTimeout(resolve, anim.sideExit * 1000 + 50);
+    });
 }
 
 // ========== Combined Provider ==========

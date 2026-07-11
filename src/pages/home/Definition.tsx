@@ -4,6 +4,7 @@ const page = {
     title: "主页",
     panel: {
         mode: "custom",
+        width: "w-56",
         content: <>Hello Panel</>
     },
     body: <>
