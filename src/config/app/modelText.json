@@ -1,0 +1,46 @@
+{
+    "displayName": "模态框文本",
+    "description": "弹出的模态框文本设置",
+    "config": {
+        "refreshTitle": {
+            "display": "刷新确认标题",
+            "description": "刷新确认弹窗的标题文本",
+            "value": "确认刷新？"
+        },
+        "refreshDescription": {
+            "display": "刷新确认描述",
+            "description": "刷新确认弹窗的描述文本",
+            "value": "点击确认按钮将刷新当前页面。"
+        },
+        "refreshCancel": {
+            "display": "刷新取消按钮",
+            "description": "刷新确认弹窗的取消按钮文本",
+            "value": "取消"
+        },
+        "refreshConfirm": {
+            "display": "刷新确认按钮",
+            "description": "刷新确认弹窗的确认按钮文本",
+            "value": "确认"
+        },
+        "closeTitle": {
+            "display": "关闭确认标题",
+            "description": "关闭确认弹窗的标题文本",
+            "value": "确认关闭？"
+        },
+        "closeDescription": {
+            "display": "关闭确认描述",
+            "description": "关闭确认弹窗的描述文本",
+            "value": "点击确认按钮将关闭当前窗口。"
+        },
+        "closeCancel": {
+            "display": "关闭取消按钮",
+            "description": "关闭确认弹窗的取消按钮文本",
+            "value": "取消"
+        },
+        "closeConfirm": {
+            "display": "关闭确认按钮",
+            "description": "关闭确认弹窗的确认按钮文本",
+            "value": "确认"
+        }
+    }
+}

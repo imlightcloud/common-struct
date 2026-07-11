@@ -1,7 +1,7 @@
 import { AC, getInternalConfig } from "@/config/lib";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import clsx from "clsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiMinus } from "react-icons/fi";
 import { IoChevronBackOutline, IoClose, IoRefresh } from "react-icons/io5";
 import { AnimatePresence, motion } from "motion/react";
@@ -15,6 +15,32 @@ export default function Header(){
     const { pid, title, lastPid } = usePage();
     const currentWindow = getCurrentWindow();
     const [testFixed, setTestFixed] = useState(false);
+    const [modelText, setModelText] = useState({
+        refreshTitle: "确认刷新？",
+        refreshDescription: "点击确认按钮将刷新当前页面。",
+        refreshCancel: "取消",
+        refreshConfirm: "确认",
+        closeTitle: "确认关闭？",
+        closeDescription: "点击确认按钮将关闭当前窗口。",
+        closeCancel: "取消",
+        closeConfirm: "确认",
+    });
+
+    useEffect(() => {
+        (async () => {
+            const ac = new AC();
+            const keys = [
+                "refreshTitle", "refreshDescription", "refreshCancel", "refreshConfirm",
+                "closeTitle", "closeDescription", "closeCancel", "closeConfirm",
+            ];
+            const result: Record<string, string> = {};
+            for (const k of keys) {
+                result[k] = (await ac.get(`modelText.${k}`)) ?? modelText[k as keyof typeof modelText];
+            }
+            setModelText(result as typeof modelText);
+        })();
+    }, []);
+
     let headerContent;
     const realFixed = (getInternalConfig("router.fixedPages") as Array<{pid:string}>).some(p => p.pid === pid);
     const displayedAsFixed = testFixed ? !realFixed : realFixed;
@@ -117,28 +143,28 @@ export default function Header(){
             </div>
             <dialog id="sure_to_refresh" className="modal">
                 <div className="modal-box">
-                    <h3 className="font-bold text-lg">Sure to refresh?</h3>
-                    <p className="py-4">Press the Sure button to refresh the page.</p>
+                    <h3 className="font-bold text-lg">{ modelText.refreshTitle }</h3>
+                    <p className="py-4">{ modelText.refreshDescription }</p>
                     <div className="modal-action">
                     <form method="dialog" className="flex gap-2">
-                        <button className="btn">Cancel</button>
+                        <button className="btn">{ modelText.refreshCancel }</button>
                         <button className="btn btn-warning text-warning-content" onClick={() => {
                             location.reload();
-                        }}>Sure</button>
+                        }}>{ modelText.refreshConfirm }</button>
                     </form>
                     </div>
                 </div>
             </dialog>
             <dialog id="sure_to_close" className="modal">
                 <div className="modal-box">
-                    <h3 className="font-bold text-lg">Sure to close?</h3>
-                    <p className="py-4">Press the Sure button to close the window.</p>
+                    <h3 className="font-bold text-lg">{ modelText.closeTitle }</h3>
+                    <p className="py-4">{ modelText.closeDescription }</p>
                     <div className="modal-action">
                     <form method="dialog" className="flex gap-2">
-                        <button className="btn">Cancel</button>
+                        <button className="btn">{ modelText.closeCancel }</button>
                         <button className="btn btn-error text-error-content" onClick={() => {
                             currentWindow.close();
-                        }}>Sure</button>
+                        }}>{ modelText.closeConfirm }</button>
                     </form>
                     </div>
                 </div>
