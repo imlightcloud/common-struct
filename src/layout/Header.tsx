@@ -36,7 +36,7 @@ export default function Header(){
             ];
             const result: Record<string, string> = {};
             for (const k of keys) {
-                result[k] = (await ac.get(`modelText.${k}`)) ?? modelText[k as keyof typeof modelText];
+                result[k] = ac.get(`modelText.${k}`) ?? modelText[k as keyof typeof modelText];
             }
             setModelText(result as typeof modelText);
         })();
@@ -196,8 +196,8 @@ export default function Header(){
         </div>
     );
 
-    async function handleRefresh(){
-        if(await new AC().get("basics.askSureToRefresh")){
+    function handleRefresh(){
+        if(new AC().get("basics.askSureToRefresh")){
             const dialog = document.getElementById('sure_to_refresh');
             if (dialog && dialog instanceof HTMLDialogElement) {
                 dialog.showModal();
@@ -209,8 +209,8 @@ export default function Header(){
         }
     }
 
-    async function handleClose(){
-        if(await new AC().get("basics.askSureToClose")){
+    function handleClose(){
+        if(new AC().get("basics.askSureToClose")){
             const dialog = document.getElementById('sure_to_close');
             if (dialog && dialog instanceof HTMLDialogElement) {
                 dialog.showModal();

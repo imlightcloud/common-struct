@@ -45,13 +45,12 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
+      await AC.init();
       await loadAnimConfig();
       const ac = new AC();
-      const [position, expand, visibleToasts] = await Promise.all([
-        ac.get("toast.position"),
-        ac.get("toast.expand"),
-        ac.get("toast.visibleToasts"),
-      ]);
+      const position = ac.get("toast.position");
+      const expand = ac.get("toast.expand");
+      const visibleToasts = ac.get("toast.visibleToasts");
       setToastConfig({
         position: position ?? "bottom-left",
         expand: expand === true || expand === "true",

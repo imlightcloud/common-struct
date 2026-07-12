@@ -63,7 +63,7 @@ export async function loadAnimConfig() {
     const ac = new AC();
     const keys = Object.keys(defaults) as AnimKeys[];
     for (const key of keys) {
-        const v = await ac.get(`animation.${key}`);
+        const v = ac.get(`animation.${key}`);
         if (v !== undefined && v !== null) {
             const defaultValue = defaults[key];
             if (typeof defaultValue === 'number') {

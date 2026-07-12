@@ -77,6 +77,8 @@ import { writeTextFile, mkdir } from '@tauri-apps/plugin-fs';
 beforeEach(() => {
     mockFS.clear();
     vi.clearAllMocks();
+    // Reset AC static cache to prevent test leakage
+    (AC as any)._cache.clear();
 });
 
 describe('getInternalConfig', () => {
@@ -124,14 +126,56 @@ describe('AC class', () => {
         });
     });
 
-    describe('get', () => {
-        it('returns ADC value when AUC does not exist', async () => {
+    describe('init', () => {
+        it('preloads AUC into cache so get() returns AUC values', async () => {
+            const aucContent = JSON.stringify({
+                basics: {
+                    config: {
+                        displayAppName: { value: '预加载的名称' },
+                    },
+                },
+            });
+            mockFS.set('.testApp/config/config.json', aucContent);
+
+            await AC.init();
+
             const ac = new AC();
-            const result = await ac.get('basics.displayAppName');
+            expect(ac.get('basics.displayAppName')).toBe('预加载的名称');
+        });
+
+        it('does not throw when AUC file does not exist', async () => {
+            await expect(AC.init()).resolves.toBeUndefined();
+        });
+
+        it('does not throw when AUC JSON is malformed', async () => {
+            mockFS.set('.testApp/config/config.json', '{ broken');
+            await expect(AC.init()).resolves.toBeUndefined();
+            // get falls back to ADC
+            const ac = new AC();
+            expect(ac.get('basics.displayAppName')).toBe('我的程序');
+        });
+
+        it('supports custom path', async () => {
+            const aucContent = JSON.stringify({
+                AI: { config: { model: { value: 'claude' } } },
+            });
+            mockFS.set('custom/path.json', aucContent);
+
+            await AC.init('custom/path.json');
+
+            const ac = new AC('custom/path.json');
+            expect(ac.get('AI.model')).toBe('claude');
+        });
+    });
+
+    describe('get', () => {
+        it('returns ADC value when AUC not cached', () => {
+            const ac = new AC();
+            const result = ac.get('basics.displayAppName');
             expect(result).toBe('我的程序');
         });
 
-        it('returns AUC value when it exists (overrides ADC)', async () => {
+        it('returns AUC value when cache is populated (overrides ADC)', async () => {
             const ac = new AC();
             const aucContent = JSON.stringify({
                 basics: {
@@ -141,12 +185,13 @@ describe('AC class', () => {
                 },
             });
             mockFS.set('.testApp/config/config.json', aucContent);
+            await AC.init();
 
-            const result = await ac.get('basics.displayAppName');
+            const result = ac.get('basics.displayAppName');
             expect(result).toBe('用户自定义名称');
         });
 
-        it('falls back to ADC when AUC has partial data (missing key)', async () => {
+        it('falls back to ADC when AUC cache has partial data (missing key)', async () => {
             const ac = new AC();
             const aucContent = JSON.stringify({
                 basics: {
@@ -156,33 +201,34 @@ describe('AC class', () => {
                 },
             });
             mockFS.set('.testApp/config/config.json', aucContent);
+            await AC.init();
 
-            expect(await ac.get('basics.displayFooter')).toBe('自定义页脚'); // from AUC
-            expect(await ac.get('basics.displayAppName')).toBe('我的程序'); // from ADC
+            expect(ac.get('basics.displayFooter')).toBe('自定义页脚'); // from AUC
+            expect(ac.get('basics.displayAppName')).toBe('我的程序'); // from ADC
         });
 
-        it('returns ADC value when AUC JSON is malformed', async () => {
+        it('returns ADC value when AUC file is malformed (init fails silently)', async () => {
             const ac = new AC();
             mockFS.set('.testApp/config/config.json', '{ invalid json }');
+            await AC.init(); // parse fails, cache stays empty
 
-            const result = await ac.get('basics.displayAppName');
+            const result = ac.get('basics.displayAppName');
             expect(result).toBe('我的程序');
         });
 
-        it('returns undefined for non-existent key (neither AUC nor ADC)', async () => {
+        it('returns undefined for non-existent key (neither AUC nor ADC)', () => {
             const ac = new AC();
-            const result = await ac.get('basics.nonExistent');
+            const result = ac.get('basics.nonExistent');
             expect(result).toBeUndefined();
         });
 
-        it('returns undefined for non-existent module', async () => {
+        it('returns undefined for non-existent module', () => {
             const ac = new AC();
-            const result = await ac.get('nonexistent.key');
+            const result = ac.get('nonexistent.key');
             expect(result).toBeUndefined();
         });
 
         it('works with custom AUC path', async () => {
-            const ac = new AC('custom/config.json');
             const aucContent = JSON.stringify({
                 AI: {
                     config: {
@@ -191,15 +237,17 @@ describe('AC class', () => {
                 },
             });
             mockFS.set('custom/config.json', aucContent);
+            await AC.init('custom/config.json');
 
-            const result = await ac.get('AI.model');
+            const ac = new AC('custom/config.json');
+            const result = ac.get('AI.model');
             expect(result).toBe('claude-4');
         });
 
-        it('returns different module values from ADC', async () => {
+        it('returns different module values from ADC', () => {
             const ac = new AC();
-            expect(await ac.get('AI.model')).toBe('gpt-4');
-            expect(await ac.get('AI.temperature')).toBe('0.7');
+            expect(ac.get('AI.model')).toBe('gpt-4');
+            expect(ac.get('AI.temperature')).toBe('0.7');
         });
     });
 
@@ -301,7 +349,7 @@ describe('AC class', () => {
             const ac = new AC();
 
             await ac.set('basics.displayAppName', '集成测试值');
-            const result = await ac.get('basics.displayAppName');
+            const result = ac.get('basics.displayAppName');
 
             expect(result).toBe('集成测试值');
         });
@@ -312,9 +360,9 @@ describe('AC class', () => {
             await ac.set('basics.displayAppName', '名称');
             await ac.set('basics.displayFooter', '页脚');
 
-            expect(await ac.get('basics.displayAppName')).toBe('名称');
-            expect(await ac.get('basics.displayFooter')).toBe('页脚');
-            expect(await ac.get('AI.model')).toBe('gpt-4'); // ADC fallback
+            expect(ac.get('basics.displayAppName')).toBe('名称');
+            expect(ac.get('basics.displayFooter')).toBe('页脚');
+            expect(ac.get('AI.model')).toBe('gpt-4'); // ADC fallback
         });
 
         it('get returns ADC value for keys not set', async () => {
@@ -323,16 +371,16 @@ describe('AC class', () => {
             await ac.set('basics.displayAppName', '自定义');
 
             // This key was not set, should use ADC
-            expect(await ac.get('AI.temperature')).toBe('0.7');
+            expect(ac.get('AI.temperature')).toBe('0.7');
         });
 
-        it('set returns false and get returns ADC value for invalid key', async () => {
+        it('set returns false and get returns undefined for invalid key', async () => {
             const ac = new AC();
 
             const setResult = await ac.set('invalid.key', 'value');
             expect(setResult).toBe(false);
 
-            const getResult = await ac.get('invalid.key');
+            const getResult = ac.get('invalid.key');
             expect(getResult).toBeUndefined();
         });
     });
