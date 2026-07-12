@@ -2,12 +2,20 @@ import SideNavBtn from "@/component/SideNavBtn";
 import { setPanelContent, navigatePage, awaitSideLayout, hideBody, setBodyContent, getCurrentPid } from "@/context";
 import { motion } from "motion/react";
 import { anim, loadAnimConfig } from "@/config/animation";
+import { getInternalConfig } from "@/config/lib";
+import { toast } from "sonner";
 
 export async function changePage(pid:string, changeSidePanel:boolean = true, currentPid?:string){
     const cur = currentPid ?? getCurrentPid();
     await loadAnimConfig();
     const same = pid === cur;
-    const pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
+    let pageDefinition;
+    try {
+        pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
+    } catch {
+        toast.warning(getInternalConfig("router.pageNotFoundToast"));
+        return;
+    }
 
     const isInitial = !cur;
 
@@ -28,9 +36,11 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
     let panelContent;
     let spring = false;
     let exitScale: boolean | undefined = undefined;
+    let panelWidth = pageDefinition.panel.width;
     switch(pageDefinition.panel.mode){
         case "hide":
             panelContent = <></>;
+            panelWidth = "w-0";
             break;
 
         case "custom":
@@ -48,13 +58,13 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
     }
 
     if (isInitial) {
-        setPanelContent(panelContent, spring, exitScale, pageDefinition.panel.width, true);
+        setPanelContent(panelContent, spring, exitScale, panelWidth, true);
         setBodyContent(pageDefinition.body);
         return;
     }
 
     await hideBody();
-    setPanelContent(panelContent, spring, exitScale, pageDefinition.panel.width);
+    setPanelContent(panelContent, spring, exitScale, panelWidth);
     await awaitSideLayout();
     setBodyContent(pageDefinition.body);
 }

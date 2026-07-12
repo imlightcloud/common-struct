@@ -1,0 +1,21 @@
+{
+    "displayName": "Toaster设置",
+    "description": "弹出来的小小Toaster的设置",
+    "config": {
+        "position": {
+            "display": "位置",
+            "description": "Toaster限制的位置",
+            "value": "bottom-left"
+        },
+        "expand": {
+            "display": "展开",
+            "description": "是否放弃堆叠，展开显示每一个Toaster",
+            "value": false
+        },
+        "visibleToasts": {
+            "display": "最大显示数",
+            "description": "最多堆叠/展开多少Toaster",
+            "value": 2
+        }
+    }
+}

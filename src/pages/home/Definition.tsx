@@ -3,8 +3,8 @@ import { changePage } from "../lib";
 const page = {
     title: "主页",
     panel: {
-        mode: "custom",
-        width: "w-56",
+        mode: "hide",
+        width: "w-0",
         content: <>Hello Panel</>
     },
     body: <>
@@ -12,7 +12,7 @@ const page = {
             A
             <button className="btn btn-primary" onClick={() => {
                 changePage("test");
-            }}>
+            }} data-tip="Change Page">
                 Test
             </button>
         </div>

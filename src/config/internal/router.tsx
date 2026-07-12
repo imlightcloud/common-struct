@@ -18,5 +18,6 @@ const config = {
         icon: <LuLayoutGrid />,
         title: "更多"
     }],
+    pageNotFoundToast: "目标页面不存在，请检查您的操作是否正确。",
 };
 export default config;

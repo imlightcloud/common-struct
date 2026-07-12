@@ -1,5 +1,5 @@
 import { AppProviders, usePage } from "./context";
-import { getInternalConfig } from "./config/lib";
+import { AC, getInternalConfig } from "./config/lib";
 import { loadAnimConfig } from "./config/animation";
 import Background from "./layout/Background";
 import Header from "./layout/Header";
@@ -8,6 +8,7 @@ import { AnimatePresence } from "motion/react";
 import { BodyContainer, usePanelContent } from "./context";
 import { useState, useEffect } from "react";
 import { changePage } from "./pages/lib";
+import { Toaster } from "sonner";
 
 function AppContent() {
   const panelContent = usePanelContent();
@@ -40,11 +41,31 @@ function AppContent() {
 
 export default function App() {
   const [ready, setReady] = useState(false);
-  useEffect(() => { loadAnimConfig().then(() => setReady(true)); }, []);
+  const [toastConfig, setToastConfig] = useState({ position: "bottom-left" as any, expand: true, visibleToasts: 1 });
+
+  useEffect(() => {
+    (async () => {
+      await loadAnimConfig();
+      const ac = new AC();
+      const [position, expand, visibleToasts] = await Promise.all([
+        ac.get("toast.position"),
+        ac.get("toast.expand"),
+        ac.get("toast.visibleToasts"),
+      ]);
+      setToastConfig({
+        position: position ?? "bottom-left",
+        expand: expand === true || expand === "true",
+        visibleToasts: Number(visibleToasts) || 1,
+      });
+      setReady(true);
+    })();
+  }, []);
+
   if (!ready) { return null; }
   return (
     <AppProviders>
       <AppContent />
+      <Toaster position={toastConfig.position} expand={toastConfig.expand} visibleToasts={toastConfig.visibleToasts} richColors theme="light"/>
     </AppProviders>
   );
 }

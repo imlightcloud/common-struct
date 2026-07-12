@@ -26,7 +26,7 @@ class AC {
         const [module, item] = key.split('.');
         if (!module || !item) { return undefined; }
 
-        const adcValue = (ADC as Record<string, any>)[module]?.config?.[item]?.value;
+        const adcValue = this.get_sync(key);
 
         try {
             const content = await readTextFile(this.aucPath, { baseDir: BaseDirectory.Resource });
@@ -36,6 +36,12 @@ class AC {
         } catch { /* file doesn't exist or invalid JSON */ }
 
         return adcValue;
+    }
+
+    get_sync(key: string): any {
+        const [module, item] = key.split('.');
+        if (!module || !item) { return undefined; }
+        return (ADC as Record<string, any>)[module]?.config?.[item]?.value;
     }
 
     async set(key: string, value: any): Promise<boolean> {
