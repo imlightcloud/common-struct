@@ -4,6 +4,60 @@ import { motion } from "motion/react";
 import { anim, loadAnimConfig } from "@/config/animation";
 import { getInternalConfig } from "@/config/lib";
 import { toast } from "sonner";
+import { readTextFile } from '@tauri-apps/plugin-fs';
+import { BaseDirectory } from '@tauri-apps/plugin-fs';
+import IframePage from "@/component/IframePage";
+
+const _externalCache = new Map<string, any>();
+
+async function loadExternalPage(pid: string): Promise<any | null> {
+    try {
+        const cached = _externalCache.get(pid);
+        if (cached) return cached;
+
+        const appName = getInternalConfig('basics.appName');
+        const base = `.${appName}/pages/${pid}/`;
+        const defPath = base + 'Definition.json';
+
+        const json = await readTextFile(defPath, { baseDir: BaseDirectory.Resource });
+        const def = JSON.parse(json);
+
+        const resolve = (p: string) => base + p.replace(/^\.\//, '');
+
+        let body: any = undefined;
+        if (def.body) {
+            const html = await readTextFile(resolve(def.body), { baseDir: BaseDirectory.Resource });
+            body = <IframePage srcDoc={html} />;
+        }
+
+        let panelContent: any = undefined;
+        if (def.panel?.content) {
+            if (typeof def.panel.content === 'string') {
+                const html = await readTextFile(resolve(def.panel.content), { baseDir: BaseDirectory.Resource });
+                panelContent = <IframePage srcDoc={html} />;
+            } else {
+                panelContent = def.panel.content;
+            }
+        }
+
+        const pageDefinition = {
+            title: def.title || '',
+            panel: {
+                mode: def.panel?.mode || 'hide',
+                width: def.panel?.width || 'w-0',
+                content: panelContent,
+                panelScale: def.panel?.panelScale,
+            },
+            body,
+        };
+
+        _externalCache.set(pid, pageDefinition);
+        return pageDefinition;
+    } catch (e) {
+        console.error('[loadExternalPage]', pid, e);
+        return null;
+    }
+}
 
 export async function changePage(pid:string, changeSidePanel:boolean = true, changeHeader:boolean|string = true, currentPid?:string){
     const cur = currentPid ?? getCurrentPid();
@@ -13,8 +67,11 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cha
     try {
         pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
     } catch {
-        toast.warning(getInternalConfig("router.pageNotFoundToast"));
-        return;
+        pageDefinition = await loadExternalPage(pid);
+        if (!pageDefinition) {
+            toast.warning(getInternalConfig("router.pageNotFoundToast"));
+            return;
+        }
     }
 
     const isInitial = !cur;

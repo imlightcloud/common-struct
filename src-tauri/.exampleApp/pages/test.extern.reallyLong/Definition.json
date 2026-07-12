@@ -1,0 +1,8 @@
+{
+    "title": "超长内容测试",
+    "panel": {
+        "mode": "hide",
+        "width": "w-0"
+    },
+    "body": "./body.html"
+}

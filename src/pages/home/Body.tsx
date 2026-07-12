@@ -1,4 +1,5 @@
 import Card from "@/component/Card";
+import { changePage } from "../lib";
 
 export default function Body(){
     return (
@@ -6,6 +7,16 @@ export default function Body(){
             <Card className="flex flex-col gap-2 text-sm">
                 <h1 className="text-2xl">您好！</h1>
                 <p>欢迎使用本框架！这是示例主页</p>
+                <button className="w-full btn btn-primary" onClick={() => {
+                    changePage("test.external", true, true);
+                }}>
+                    点我加载一个外部页面
+                </button>
+                <button className="w-full btn btn-warning" onClick={() => {
+                    changePage("test.extern.reallyLong", true, true);
+                }}>
+                    点我加载一个超超超长外部页面
+                </button>
             </Card>
             <Card className="flex flex-col gap-2 text-sm">
                 <p>如您所见，这里的页面内容主要通过Card组件展示</p>
