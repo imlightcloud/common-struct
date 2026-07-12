@@ -4,6 +4,11 @@
     exclude: rootcolor;
 };
 
+html, body {
+    background-color: #f2f2f2;
+    background-color: oklch(var(--b1));
+}
+
 *, *::before, *::after {
     user-select: none;
 }
