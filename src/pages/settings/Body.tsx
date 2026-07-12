@@ -24,7 +24,11 @@ export default function Body() {
 
     const meta = getMeta(selected);
     const config = getConfig(selected);
-    const entries = Object.entries(config);
+    const entries = Object.entries(config).sort(([, a], [, b]) => {
+        const aBool = typeof a.value === 'boolean';
+        const bBool = typeof b.value === 'boolean';
+        return aBool === bBool ? 0 : aBool ? 1 : -1;
+    });
 
     const update = (fullKey: string, value: any) => {
         setFormValues(prev => ({ ...prev, [fullKey]: value }));
@@ -69,12 +73,16 @@ export default function Body() {
                     {meta && (
                         <Card className="flex flex-col gap-2 text-sm">
                             <h1 className="text-2xl">{meta.displayName}</h1>
-                            <p>{meta.description}</p>
+                            <p className="flex items-center">
+                                {meta.description.split('(dev)').map((part, i) => (
+                                    <>{i > 0 && <span className="badge badge-outline badge-error mr-1 badge-xs">调试专用</span>}{part}</>
+                                ))}
+                            </p>
                         </Card>
                     )}
 
                     <button className="w-full btn btn-primary -my-2" onClick={handleSave}>
-                        保存全部
+                        保存并重载程序
                     </button>
 
                     <Card className="flex flex-col gap-2 text-sm">

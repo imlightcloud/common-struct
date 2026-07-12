@@ -1,6 +1,6 @@
 {
     "displayName": "动画设置",
-    "description": "{dev}动画参数设置项集合",
+    "description": "(dev)动画参数设置项集合",
     "config": {
         "globalSpeed": {
             "display": "全局速度",

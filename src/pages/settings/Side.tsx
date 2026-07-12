@@ -24,10 +24,13 @@ export default function Side() {
     useEffect(() => onSettingsModuleChange(() => refresh({})), []);
     const selected = getSettingsModule();
 
-    const modules = Object.entries(ADC).map(([key, mod]) => ({
-        key,
-        label: (mod as any).displayName as string,
-    }));
+    const modules = Object.entries(ADC)
+        .map(([key, mod]) => ({
+            key,
+            label: (mod as any).displayName as string,
+            isDev: ((mod as any).description as string || '').includes('(dev)'),
+        }))
+        .sort((a, b) => (a.isDev === b.isDev ? 0 : a.isDev ? 1 : -1));
 
     const exitDuration = anim.sideExit + anim.itemEntryDelayBuffer;
     const animDuration = anim.contentDuration;
@@ -42,7 +45,7 @@ export default function Side() {
                 transition={{ delay: exitDuration + 0 * stagger, duration: animDuration }}
                 exit={{ opacity: 0, transition: { duration: anim.itemExitDuration } }}
             >
-                <p className="ml-2.5 mt-1 mb-1 text-base-content/60 text-xs">
+                <p className="ml-2.5 mt-1 mb-2 text-base-content/60 text-xs">
                     <RiSoundModuleFill className="inline mr-1" />
                     模块
                 </p>
