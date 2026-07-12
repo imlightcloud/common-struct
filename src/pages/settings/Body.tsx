@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, animate as motionAnimate } from "motion/react";
 import { AC } from "@/config/lib";
 import ADC from "@/config/app.json";
 import Card from "@/component/Card";
+import { anim } from "@/config/animation";
 import { getSettingsModule, onSettingsModuleChange } from "./Side";
 
 function getMeta(moduleKey: string) {
@@ -16,6 +18,7 @@ export default function Body() {
     const [selected, setSelected] = useState(getSettingsModule);
     const [original] = useState(() => new AC().getAllConfig());
     const [formValues, setFormValues] = useState<Record<string, any>>(() => new AC().getAllConfig());
+    const contentRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => onSettingsModuleChange(() => setSelected(getSettingsModule())), []);
 
@@ -32,7 +35,6 @@ export default function Body() {
         for (const [key, value] of Object.entries(formValues)) {
             const orig = original[key];
             if (String(value) !== String(orig)) {
-                // preserve original type (numbers come from input as strings)
                 const typed = typeof orig === 'number' ? Number(value) : value;
                 await ac.set(key, typed);
             }
@@ -40,32 +42,56 @@ export default function Body() {
         location.reload();
     };
 
+    const handleEnterComplete = () => {
+        if (!contentRef.current) return;
+        const els = contentRef.current.querySelectorAll<HTMLElement>(':scope > *');
+        // reset in case CSS didn't apply cleanly
+        els.forEach(c => { c.style.opacity = '0'; });
+        for (let i = 0; i < els.length; i++) {
+            motionAnimate(els[i],
+                { y: [anim.bodyY, 0], opacity: [0, 1] },
+                { type: "spring", visualDuration: anim.bodySpringDuration, bounce: anim.bodySpringBounce, delay: i * anim.bodyStagger }
+            );
+        }
+    };
+
     return (
-        <>
-            {meta && (
-                <Card className="flex flex-col gap-2 text-sm">
-                    <h1 className="text-2xl">{meta.displayName}</h1>
-                    <p>{meta.description}</p>
-                </Card>
-            )}
+        <AnimatePresence mode="wait">
+            <motion.div
+                key={selected}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: anim.bodyFade }}
+                onAnimationComplete={handleEnterComplete}
+            >
+                <div ref={contentRef} className="*:opacity-0">
+                    {meta && (
+                        <Card className="flex flex-col gap-2 text-sm">
+                            <h1 className="text-2xl">{meta.displayName}</h1>
+                            <p>{meta.description}</p>
+                        </Card>
+                    )}
 
-            <button className="w-full btn btn-primary -my-2" onClick={handleSave}>
-                保存全部
-            </button>
+                    <button className="w-full btn btn-primary -my-2" onClick={handleSave}>
+                        保存全部
+                    </button>
 
-            <Card className="flex flex-col gap-2 text-sm">
-                {entries.length === 0 && (
-                    <p className="text-base-content/60">此模块暂无可配置项。</p>
-                )}
-                {entries.map(([key, item]) => {
-                    const fullKey = `${selected}.${key}`;
-                    const val = formValues[fullKey] ?? item.value;
-                    return typeof item.value === 'boolean'
-                        ? <BoolField key={key} item={item} value={val} onChange={v => update(fullKey, v)} />
-                        : <TextField key={key} item={item} value={val} onChange={v => update(fullKey, v)} />;
-                })}
-            </Card>
-        </>
+                    <Card className="flex flex-col gap-2 text-sm">
+                        {entries.length === 0 && (
+                            <p className="text-base-content/60">此模块暂无可配置项。</p>
+                        )}
+                        {entries.map(([key, item]) => {
+                            const fullKey = `${selected}.${key}`;
+                            const val = formValues[fullKey] ?? item.value;
+                            return typeof item.value === 'boolean'
+                                ? <BoolField key={key} item={item} value={val} onChange={v => update(fullKey, v)} />
+                                : <TextField key={key} item={item} value={val} onChange={v => update(fullKey, v)} />;
+                        })}
+                    </Card>
+                </div>
+            </motion.div>
+        </AnimatePresence>
     );
 }
 
