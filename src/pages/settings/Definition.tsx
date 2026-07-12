@@ -1,12 +1,13 @@
-import list from "./Side";
+import Body from "./Body";
+import Side from "./Side";
 
 const page = {
     title: "设置",
     panel: {
-        mode: "list",
-        width: "w-30",
-        content: list
+        mode: "hide",
+        width: "w-50",
+        content: Side
     },
-    body: <>Hello Body</>
+    body: <Body></Body>
 }
 export default page;

@@ -1,6 +1,6 @@
 {
     "displayName": "动画设置",
-    "description": "动画参数设置项集合",
+    "description": "{dev}动画参数设置项集合",
     "config": {
         "globalSpeed": {
             "display": "全局速度",
@@ -105,7 +105,7 @@
         "sideWidthDelay": {
             "display": "侧栏宽度延迟",
             "description": "SidePanel内容退场开始后，延迟多久再开始宽度过渡（秒）",
-            "value": "0.155"
+            "value": "0.1"
         },
         "headerDuration": {
             "display": "标题切换",

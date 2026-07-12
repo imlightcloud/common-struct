@@ -94,15 +94,16 @@ interface PageState {
     lastPid: string;
     title: string;
     headerPid: string;
+    lastHeaderPid: string;
 }
 
-const PageContext = createContext<PageState>({ pid: '', lastPid: '', title: '', headerPid: '' });
+const PageContext = createContext<PageState>({ pid: '', lastPid: '', title: '', headerPid: '', lastHeaderPid: '' });
 
-let _navigate: ((pid: string, title: string, changeHeader?: boolean) => void) = () => {};
+let _navigate: ((pid: string, title: string, changeHeader?: boolean | string) => void) = () => {};
 
 let _currentPid = '';
 
-export function navigatePage(pid: string, title: string, changeHeader: boolean = true) {
+export function navigatePage(pid: string, title: string, changeHeader: boolean | string = true) {
     _navigate(pid, title, changeHeader);
     _currentPid = pid;
 }
@@ -116,9 +117,19 @@ export function usePage() {
 }
 
 export function PageProvider({ children }: { children: ReactNode }) {
-    const [page, setPage] = useState<PageState>({ pid: '', lastPid: '', title: '', headerPid: '' });
+    const [page, setPage] = useState<PageState>({ pid: '', lastPid: '', title: '', headerPid: '', lastHeaderPid: '' });
     _navigate = (pid, title, changeHeader = true) => {
-        setPage(prev => ({ pid, lastPid: prev.pid, title, headerPid: changeHeader ? pid : prev.headerPid }));
+        setPage(prev => {
+            const headerChanged = typeof changeHeader === 'string' || changeHeader === true;
+            const newHeaderPid = typeof changeHeader === 'string' ? changeHeader : (changeHeader ? pid : prev.headerPid);
+            return {
+                pid,
+                lastPid: prev.pid,
+                title,
+                headerPid: newHeaderPid,
+                lastHeaderPid: headerChanged ? prev.headerPid : prev.lastHeaderPid,
+            };
+        });
     };
     return (
         <PageContext.Provider value={page}>

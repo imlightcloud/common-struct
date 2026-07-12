@@ -13,7 +13,7 @@ import { TbReload } from "react-icons/tb";
 const SHOW_DEBUG = false;
 
 export default function Header(){
-    const { pid, title, lastPid, headerPid } = usePage();
+    const { pid, title, lastPid, headerPid, lastHeaderPid } = usePage();
     const currentWindow = getCurrentWindow();
     const [testFixed, setTestFixed] = useState(false);
     const [modelText, setModelText] = useState({
@@ -97,7 +97,7 @@ export default function Header(){
                                 "aspect-square rounded-full cursor-pointer",
                                 "duration-150 hover:bg-base-300 active:scale-90"
                             )}                             onClick={() => {
-                                changePage(lastPid, true, true, pid);
+                                changePage(lastPid, true, lastHeaderPid, pid);
                             }}>
                                 <IoChevronBackOutline className="size-4 text-base-content" />
                             </button>

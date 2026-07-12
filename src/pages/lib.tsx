@@ -5,7 +5,7 @@ import { anim, loadAnimConfig } from "@/config/animation";
 import { getInternalConfig } from "@/config/lib";
 import { toast } from "sonner";
 
-export async function changePage(pid:string, changeSidePanel:boolean = true, changeHeader:boolean = true, currentPid?:string){
+export async function changePage(pid:string, changeSidePanel:boolean = true, changeHeader:boolean|string = true, currentPid?:string){
     const cur = currentPid ?? getCurrentPid();
     await loadAnimConfig();
     const same = pid === cur;
