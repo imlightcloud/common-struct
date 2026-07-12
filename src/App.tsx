@@ -20,6 +20,8 @@ function AppContent() {
     }
   }, [pid]);
 
+  if (!pid) { return null; }
+
   return (
     <Background>
       <Header />
