@@ -4,9 +4,9 @@ import Side from "./Side";
 const page = {
     title: "设置",
     panel: {
-        mode: "hide",
-        width: "w-50",
-        content: Side
+        mode: "custom",
+        width: "w-40",
+        content: <Side />
     },
     body: <Body></Body>
 }

@@ -47,7 +47,7 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cha
             break;
 
         case "custom":
-            panelContent = <div className="px-6 py-4">{pageDefinition.panel.content}</div>;
+            panelContent = <div className="py-4 pr-6">{pageDefinition.panel.content}</div>;
             spring = true;
             break;
 

@@ -32,6 +32,19 @@ class AC {
         } catch { /* file doesn't exist or invalid JSON — cache stays empty, get() falls back to ADC */ }
     }
 
+    /** Return all config values as a flat map (e.g. "basics.displayAppName" → "示例程序"). Uses get() so AUC overrides apply. */
+    getAllConfig(): Record<string, any> {
+        const result: Record<string, any> = {};
+        for (const [moduleName, moduleData] of Object.entries(ADC)) {
+            const config = (moduleData as any).config;
+            if (!config) continue;
+            for (const key of Object.keys(config as Record<string, any>)) {
+                result[`${moduleName}.${key}`] = this.get(`${moduleName}.${key}`);
+            }
+        }
+        return result;
+    }
+
     /** Synchronous get: checks AUC cache first, then ADC. Call AC.init() first. */
     get(key: string): any {
         const [module, item] = key.split('.');
