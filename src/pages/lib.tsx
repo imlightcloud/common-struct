@@ -37,7 +37,7 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cha
     }
 
     let panelContent;
-    let spring = false;
+    let spring: boolean | string = false;
     let exitScale: boolean | undefined = undefined;
     let panelWidth = pageDefinition.panel.width;
     switch(pageDefinition.panel.mode){
@@ -48,7 +48,12 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cha
 
         case "custom":
             panelContent = <div className="py-4 pr-6">{pageDefinition.panel.content}</div>;
-            spring = true;
+            if (pageDefinition.panel.panelScale === false) {
+                spring = 'fade';
+                exitScale = false;
+            } else {
+                spring = true;
+            }
             break;
 
         case "list":

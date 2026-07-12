@@ -6,7 +6,8 @@ const page = {
     panel: {
         mode: "custom",
         width: "w-40",
-        content: <Side />
+        content: <Side />,
+        panelScale: false
     },
     body: <Body></Body>
 }

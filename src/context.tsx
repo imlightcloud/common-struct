@@ -23,15 +23,18 @@ let _setPanelWidth: (width: string) => void = () => {};
 let _panelKey = 0;
 let _widthTimeout: ReturnType<typeof setTimeout> | null = null;
 
-export function setPanelContent(content: ReactNode, spring?: boolean, exitScale?: boolean, width?: string, immediate?: boolean) {
+export function setPanelContent(content: ReactNode, spring?: boolean | string, exitScale?: boolean, width?: string, immediate?: boolean) {
     _isExiting = true;
     if (_widthTimeout) { clearTimeout(_widthTimeout); _widthTimeout = null; }
     _setPanel(
         <motion.div
             key={++_panelKey}
-            {...(spring ? {
+            {...(spring === true ? {
                 initial: { opacity: 0, scale: anim.panelEntryScale },
                 animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: anim.panelSpringStiffness, damping: anim.panelSpringDamping, delay: anim.sideExit + anim.panelEntryDelayBuffer } },
+            } : spring === 'fade' ? {
+                initial: { opacity: 0 },
+                animate: { opacity: 1, transition: { duration: anim.sideExit, delay: anim.sideExit + anim.panelEntryDelayBuffer } },
             } : {})}
             exit={exitScale === false
                 ? { opacity: 0, transition: { duration: anim.sideExit } }
