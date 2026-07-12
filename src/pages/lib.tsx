@@ -29,6 +29,7 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
     }
 
     if (!changeSidePanel) {
+        await hideBody();
         setBodyContent(pageDefinition.body);
         return;
     }
