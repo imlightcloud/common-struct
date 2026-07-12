@@ -10,7 +10,13 @@ import { useState, useEffect } from "react";
 import { changePage } from "./pages/lib";
 import { Toaster } from "sonner";
 
-function AppContent() {
+function getInitialTheme(): boolean {
+  const saved = localStorage.getItem('theme');
+  if (saved) return saved === 'dim';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function AppContent({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
   const panelContent = usePanelContent();
   const { pid } = usePage();
 
@@ -42,7 +48,7 @@ function AppContent() {
 
   return (
     <Background>
-      <Header />
+      <Header isDark={isDark} onToggleTheme={onToggleTheme} />
       <div className="flex flex-1 min-h-0 rounded-b-lg">
         <SidePanel>
           <AnimatePresence mode="popLayout">
@@ -59,6 +65,13 @@ function AppContent() {
 export default function App() {
   const [ready, setReady] = useState(false);
   const [toastConfig, setToastConfig] = useState({ position: "bottom-left" as any, expand: true, visibleToasts: 1 });
+  const [isDark, setIsDark] = useState(getInitialTheme);
+
+  useEffect(() => {
+    const theme = isDark ? 'dim' : 'winter';
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [isDark]);
 
   useEffect(() => {
     (async () => {
@@ -80,8 +93,8 @@ export default function App() {
   if (!ready) { return null; }
   return (
     <AppProviders>
-      <AppContent />
-      <Toaster position={toastConfig.position} expand={toastConfig.expand} visibleToasts={toastConfig.visibleToasts} richColors theme="light"/>
+      <AppContent isDark={isDark} onToggleTheme={() => setIsDark(p => !p)} />
+      <Toaster position={toastConfig.position} expand={toastConfig.expand} visibleToasts={toastConfig.visibleToasts} richColors theme={isDark ? 'dark' : 'light'} />
     </AppProviders>
   );
 }

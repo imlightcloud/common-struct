@@ -12,17 +12,10 @@ import { anim } from "@/config/animation";
 import { TbReload } from "react-icons/tb";
 const SHOW_DEBUG = false;
 
-function getInitialTheme(): boolean {
-    const saved = localStorage.getItem('theme');
-    if (saved) return saved === 'dim';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
-export default function Header(){
+export default function Header({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }){
     const { pid, title, lastPid, headerPid, lastHeaderPid } = usePage();
     const currentWindow = getCurrentWindow();
     const [testFixed, setTestFixed] = useState(false);
-    const [isDark, setIsDark] = useState(getInitialTheme);
     const [modelText, setModelText] = useState({
         refreshTitle: "确认刷新？",
         refreshDescription: "点击确认按钮将刷新当前页面。",
@@ -48,12 +41,6 @@ export default function Header(){
             setModelText(result as typeof modelText);
         })();
     }, []);
-
-    useEffect(() => {
-        const theme = isDark ? 'dim' : 'winter';
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-    }, [isDark]);
 
     let headerContent;
     const realFixed = (getInternalConfig("router.fixedPages") as Array<{pid:string}>).some(p => p.pid === headerPid);
@@ -130,7 +117,7 @@ export default function Header(){
 
             <div data-tauri-drag-region className="flex items-center"> { /* Operation Button Group */ }
                 <label className="swap swap-rotate mr-3">
-                    <input type="checkbox" checked={isDark} onChange={() => setIsDark(p => !p)} />
+                    <input type="checkbox" checked={isDark} onChange={onToggleTheme} />
                     <svg
                         className="swap-off h-5 w-5 fill-current"
                         xmlns="http://www.w3.org/2000/svg"
