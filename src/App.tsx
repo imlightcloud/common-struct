@@ -15,6 +15,23 @@ function AppContent() {
   const { pid } = usePage();
 
   useEffect(() => {
+    const handler = (e: MessageEvent) => {
+      console.log('[bridge] received:', e.data);
+      if (e.data?.src !== 'external-page') return;
+      switch (e.data?.type) {
+        case 'navigate':
+          changePage(e.data.pid, true, true);
+          break;
+        case 'navigateBody':
+          changePage(e.data.pid, false, false);
+          break;
+      }
+    };
+    window.addEventListener('message', handler);
+    return () => window.removeEventListener('message', handler);
+  }, []);
+
+  useEffect(() => {
     if (!pid) {
       const firstPage = (getInternalConfig("router.fixedPages") as Array<{pid:string}>)[0].pid;
       changePage(firstPage);
