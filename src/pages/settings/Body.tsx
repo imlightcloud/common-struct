@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, animate as motionAnimate } from "motion/react";
 import { AC } from "@/config/lib";
 import ADC from "@/config/app.json";
@@ -75,7 +75,7 @@ export default function Body() {
                             <h1 className="text-2xl">{meta.displayName}</h1>
                             <p className="flex items-center">
                                 {meta.description.split('(dev)').map((part, i) => (
-                                    <>{i > 0 && <span className="badge badge-outline badge-error mr-1 badge-xs">调试专用</span>}{part}</>
+                                    <Fragment key={i}>{i > 0 && <span className="badge badge-outline badge-error mr-1 badge-xs">调试专用</span>}{part}</Fragment>
                                 ))}
                             </p>
                         </Card>
