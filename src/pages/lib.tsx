@@ -2,7 +2,7 @@ import SideNavBtn from "@/component/SideNavBtn";
 import { setPanelContent, navigatePage, awaitSideLayout, hideBody, setBodyContent, getCurrentPid } from "@/context";
 import { motion } from "motion/react";
 import { anim, loadAnimConfig } from "@/config/animation";
-import { getInternalConfig } from "@/config/lib";
+import { getInternalConfig, AC } from "@/config/lib";
 import { toast } from "sonner";
 import { readTextFile } from '@tauri-apps/plugin-fs';
 import { BaseDirectory } from '@tauri-apps/plugin-fs';
@@ -67,9 +67,13 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cha
     try {
         pageDefinition = (await import(`./${pid}/Definition.tsx`)).default;
     } catch {
+        if (!new AC().get("security.allowExternalPages")) {
+            toast.warning(getInternalConfig("router.externalPageDeniedToast"));
+            return;
+        }
         pageDefinition = await loadExternalPage(pid);
         if (!pageDefinition) {
-            toast.warning(getInternalConfig("router.pageNotFoundToast"));
+            toast.error(getInternalConfig("router.pageNotFoundToast"));
             return;
         }
     }

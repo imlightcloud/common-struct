@@ -13,7 +13,7 @@ export default function Body(){
                     点我加载一个外部页面
                 </button>
                 <button className="w-full btn btn-warning" onClick={() => {
-                    changePage("test.extern.reallyLong", true, true);
+                    changePage("test.external.reallyLong", true, true);
                 }}>
                     点我加载一个超超超长外部页面
                 </button>

@@ -1,0 +1,11 @@
+{
+    "displayName": "安全设置",
+    "description": "事关安全，小心谨慎",
+    "config": {
+        "allowExternalPages": {
+            "display": "允许外部页面",
+            "description": "开启将允许程序加载外部页面，可能有危险",
+            "value": false
+        }
+    }
+}

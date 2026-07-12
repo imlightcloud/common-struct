@@ -18,6 +18,7 @@ const config = {
         icon: <LuLayoutGrid />,
         title: "更多"
     }],
-    pageNotFoundToast: "目标页面不存在，请检查您的操作是否正确。",
+    pageNotFoundToast: "找不到目标页面，这应该是程序内部问题",
+    externalPageDeniedToast: "页面存在，但安全设置中关闭了允许外部页面",
 };
 export default config;
