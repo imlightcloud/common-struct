@@ -14,7 +14,7 @@ export default function SideNavBtn({ to, icon, title }:{ to:string, icon:any, ti
               "cursor-pointer"
             ) }
             onClick={() => {
-                changePage(to, false);
+                changePage(to, false, false);
             }}>
             { (to === pid)
                 ? <motion.div

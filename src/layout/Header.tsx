@@ -13,7 +13,7 @@ import { TbReload } from "react-icons/tb";
 const SHOW_DEBUG = false;
 
 export default function Header(){
-    const { pid, title, lastPid } = usePage();
+    const { pid, title, lastPid, headerPid } = usePage();
     const currentWindow = getCurrentWindow();
     const [testFixed, setTestFixed] = useState(false);
     const [modelText, setModelText] = useState({
@@ -43,7 +43,7 @@ export default function Header(){
     }, []);
 
     let headerContent;
-    const realFixed = (getInternalConfig("router.fixedPages") as Array<{pid:string}>).some(p => p.pid === pid);
+    const realFixed = (getInternalConfig("router.fixedPages") as Array<{pid:string}>).some(p => p.pid === headerPid);
     const displayedAsFixed = testFixed ? !realFixed : realFixed;
     if(displayedAsFixed){ //默认页面
         headerContent = <motion.div data-tauri-drag-region className="flex-1 select-none flex items-center"
@@ -64,10 +64,10 @@ export default function Header(){
                             }}
                             key="DefaultHeader"
                         >
-                            <h1 className="text-base-content text-lg ml-2" data-tauri-drag-region>{ getInternalConfig("basics.displayName") }</h1>
+                            <h1 className="text-base-content text-lg ml-2" data-tauri-drag-region>{ new AC().get("basics.displayAppName") }</h1>
                             <div className="flex items-center justify-center flex-1 gap-1" data-tauri-drag-region>
                                 { getInternalConfig("router.fixedPages").slice(0,getInternalConfig("router.fixedPagesNumber")).map((item:any, key:any) => (
-                                    <QuickBtn to={ item.pid } currentPid={ pid } key={ key }>
+                                    <QuickBtn to={ item.pid } currentPid={ headerPid } key={ key }>
                                         { item.icon }{ item.title }
                                     </QuickBtn>
                                 )) }
@@ -97,7 +97,7 @@ export default function Header(){
                                 "aspect-square rounded-full cursor-pointer",
                                 "duration-150 hover:bg-base-300 active:scale-90"
                             )}                             onClick={() => {
-                                changePage(lastPid, true, pid);
+                                changePage(lastPid, true, true, pid);
                             }}>
                                 <IoChevronBackOutline className="size-4 text-base-content" />
                             </button>

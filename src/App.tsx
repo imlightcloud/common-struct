@@ -26,7 +26,7 @@ function AppContent() {
   return (
     <Background>
       <Header />
-      <div className="flex h-full rounded-b-lg">
+      <div className="flex flex-1 min-h-0 rounded-b-lg">
         <SidePanel>
           <AnimatePresence mode="popLayout">
             { panelContent }
@@ -34,7 +34,7 @@ function AppContent() {
         </SidePanel>
         <BodyContainer />
       </div>
-      <span className="text-xs text-base-content/75 fixed bottom-1 right-1 z-2 py-0.5 px-2 rounded-md backdrop-blur-lg select-none">{ getInternalConfig("basics.copyRightText") }</span>
+      <span className="text-xs text-base-content/75 fixed bottom-1 right-1 z-2 py-0.5 px-2 rounded-md backdrop-blur-lg select-none">{ getInternalConfig("basics.copyRightText") }&nbsp;{ new AC().get("basics.displayFooter") }</span>
     </Background>
   );
 }

@@ -93,16 +93,17 @@ interface PageState {
     pid: string;
     lastPid: string;
     title: string;
+    headerPid: string;
 }
 
-const PageContext = createContext<PageState>({ pid: '', lastPid: '', title: '' });
+const PageContext = createContext<PageState>({ pid: '', lastPid: '', title: '', headerPid: '' });
 
-let _navigate: ((pid: string, title: string) => void) = () => {};
+let _navigate: ((pid: string, title: string, changeHeader?: boolean) => void) = () => {};
 
 let _currentPid = '';
 
-export function navigatePage(pid: string, title: string) {
-    _navigate(pid, title);
+export function navigatePage(pid: string, title: string, changeHeader: boolean = true) {
+    _navigate(pid, title, changeHeader);
     _currentPid = pid;
 }
 
@@ -115,9 +116,9 @@ export function usePage() {
 }
 
 export function PageProvider({ children }: { children: ReactNode }) {
-    const [page, setPage] = useState<PageState>({ pid: '', lastPid: '', title: '' });
-    _navigate = (pid, title) => {
-        setPage(prev => ({ pid, lastPid: prev.pid, title }));
+    const [page, setPage] = useState<PageState>({ pid: '', lastPid: '', title: '', headerPid: '' });
+    _navigate = (pid, title, changeHeader = true) => {
+        setPage(prev => ({ pid, lastPid: prev.pid, title, headerPid: changeHeader ? pid : prev.headerPid }));
     };
     return (
         <PageContext.Provider value={page}>
@@ -190,7 +191,7 @@ export function BodyContainer() {
     }, [bodyContent]);
 
     return (
-        <div id="Body" ref={scope} className="flex-1 overflow-hidden">
+        <div id="Body" ref={scope} className="flex-1 min-h-0 overflow-y-auto scrollbar-hide px-4">
             <div ref={contentRef}>
                 {bodyContent}
             </div>

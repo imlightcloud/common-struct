@@ -5,7 +5,7 @@ import { anim, loadAnimConfig } from "@/config/animation";
 import { getInternalConfig } from "@/config/lib";
 import { toast } from "sonner";
 
-export async function changePage(pid:string, changeSidePanel:boolean = true, currentPid?:string){
+export async function changePage(pid:string, changeSidePanel:boolean = true, changeHeader:boolean = true, currentPid?:string){
     const cur = currentPid ?? getCurrentPid();
     await loadAnimConfig();
     const same = pid === cur;
@@ -20,7 +20,7 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
     const isInitial = !cur;
 
     if (!same) {
-        navigatePage(pid, pageDefinition.title);
+        navigatePage(pid, pageDefinition.title, changeHeader);
     }
 
     if (same) {
@@ -29,6 +29,8 @@ export async function changePage(pid:string, changeSidePanel:boolean = true, cur
     }
 
     if (!changeSidePanel) {
+        // when changeHeader is false, headerPid doesn't change → Header stays as-is
+        // but body still gets the normal hide + entrance animation
         await hideBody();
         setBodyContent(pageDefinition.body);
         return;
