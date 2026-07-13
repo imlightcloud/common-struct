@@ -19,7 +19,8 @@
         "minHeight": 585,
         "decorations": false,
         "transparent": true,
-        "shadow": true
+        "shadow": true,
+        "visible": false
       }
     ],
     "security": {

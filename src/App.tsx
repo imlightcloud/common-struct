@@ -9,6 +9,7 @@ import { BodyContainer, usePanelContent } from "./context";
 import { useState, useEffect } from "react";
 import { changePage } from "./pages/lib";
 import { Toaster } from "sonner";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
 function getInitialTheme(): boolean {
   const saved = localStorage.getItem('theme');
@@ -89,6 +90,14 @@ export default function App() {
       setReady(true);
     })();
   }, []);
+
+  useEffect(() => {
+    if (ready) {
+      requestAnimationFrame(() => {
+        getCurrentWindow().show();
+      });
+    }
+  }, [ready]);
 
   if (!ready) { return null; }
   return (
