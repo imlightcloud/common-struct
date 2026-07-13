@@ -14,6 +14,19 @@ function getConfig(moduleKey: string): Record<string, { display: string; descrip
     return (ADC as Record<string, any>)[moduleKey]?.config ?? {};
 }
 
+function linkify(text: string): React.ReactNode[] {
+    const lines = text.split('\n');
+    return lines.flatMap((line, li) => {
+        const parts = line.split(/(https?:\/\/\S+)/g);
+        const nodes = parts.map((part, i) => {
+            if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
+            return <a key={i} href={part} className="text-primary" target="_blank" rel="noopener noreferrer">{part}</a>;
+        });
+        if (li > 0) nodes.unshift(<br key={`br-${li}`} />);
+        return nodes;
+    });
+}
+
 export default function Body() {
     const [selected, setSelected] = useState(getSettingsModule);
     const [original] = useState(() => new AC().getAllConfig());
@@ -73,9 +86,9 @@ export default function Body() {
                     {meta && (
                         <Card className="flex flex-col gap-2 text-sm">
                             <h1 className="text-2xl">{meta.displayName}</h1>
-                            <p className="flex items-center">
+                            <p>
                                 {meta.description.split('(dev)').map((part, i) => (
-                                    <Fragment key={i}>{i > 0 && <span className="badge badge-outline badge-error mr-1 badge-xs">调试专用</span>}{part}</Fragment>
+                                    <Fragment key={i}>{i > 0 && <span className="badge badge-outline badge-error mr-1 badge-xs">调试专用</span>}{linkify(part)}</Fragment>
                                 ))}
                             </p>
                         </Card>

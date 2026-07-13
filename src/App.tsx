@@ -12,8 +12,9 @@ import { Toaster } from "sonner";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
 function getInitialTheme(): boolean {
-  const saved = localStorage.getItem('theme');
-  if (saved) return saved === 'dim';
+  const saved = localStorage.getItem('themeMode');
+  if (saved === 'dark') return true;
+  if (saved === 'light') return false;
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
@@ -69,10 +70,15 @@ export default function App() {
   const [isDark, setIsDark] = useState(getInitialTheme);
 
   useEffect(() => {
-    const theme = isDark ? 'dim' : 'winter';
+    if (!ready) return;
+    const ac = new AC();
+    const theme = isDark
+      ? ac.get("theme.darkThemeName") ?? 'dim'
+      : ac.get("theme.lightThemeName") ?? 'winter';
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
-  }, [isDark]);
+    localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+  }, [isDark, ready]);
 
   useEffect(() => {
     (async () => {

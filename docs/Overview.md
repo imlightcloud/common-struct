@@ -173,7 +173,7 @@ getInternalConfig("basics.appName");
 
 其中的`displayName`是模块在设置中所拥有的显示名称，`description`则是描述。`config`中的两个类似参数同理。
 
-在模块的**总description**中，如果您写`(dev)`，框架会自动完成`(dev)`->`调试专用（红色徽标）`的替换。并且，带有dev的模块会被设置放到最后显示。
+在模块的**总description**中，如果您写`(dev)`，框架会自动完成`(dev)`->`调试专用（红色徽标）`的替换。并且，带有dev的模块会被设置放到最后显示。同理，如果出现url，正则会直接匹配，替换成可点击的链接。您可以在`theme`的配置里看到这些的应用。
 
 
 

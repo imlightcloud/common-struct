@@ -1,0 +1,16 @@
+{
+    "displayName": "主题设置",
+    "description": "(dev)非预设主题不一定好看。主题名称的获取请访问：https://daisyui.com/docs/themes/",
+    "config": {
+        "lightThemeName": {
+            "display": "浅色主题名",
+            "description": "daisyUI浅色主题的名称",
+            "value": "winter"
+        },
+        "darkThemeName": {
+            "display": "深色主题名",
+            "description": "daisyUI深色主题的名称",
+            "value": "dim"
+        }
+    }
+}
