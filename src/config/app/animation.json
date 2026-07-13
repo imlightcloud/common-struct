@@ -5,7 +5,7 @@
         "globalSpeed": {
             "display": "全局速度",
             "description": "所有动画速度倍数（1=正常，2=两倍速）",
-            "value": "1.2"
+            "value": "1.1"
         },
         "sideExit": {
             "display": "侧栏退出",
