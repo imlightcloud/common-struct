@@ -6,7 +6,7 @@ export default function Card({ children, className }: { children:string | ReactN
         <div className={ clsx(
             className,
             "px-4 py-2.5 shadow-md rounded-lg",
-            "border border-base-200 my-4"
+            "border border-base-300 my-4"
         ) }>
             { children }
         </div>
