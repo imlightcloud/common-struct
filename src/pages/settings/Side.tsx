@@ -25,6 +25,7 @@ export default function Side() {
     const selected = getSettingsModule();
 
     const modules = Object.entries(ADC)
+        .filter(([, mod]) => !(mod as any).disabled)
         .map(([key, mod]) => ({
             key,
             label: (mod as any).displayName as string,

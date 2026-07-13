@@ -119,28 +119,32 @@ export default function Body() {
 // ---- field renderers ----
 
 function TextField({ item, value, onChange }: {
-    item: { display: string; description: string; value: any };
+    item: { display: string; description: string; value: any; disabled?: boolean };
     value: any; onChange: (v: string) => void;
 }) {
+    const disabled = !!item.disabled;
     return (
-        <label className="input w-full h-8 outline-0">
+        <label className={`input w-full h-8 outline-0${disabled ? ' cursor-not-allowed' : ''}`}>
             <span className="label">{item.display}</span>
             <input type="text" placeholder={item.description} value={value ?? ''}
+                disabled={disabled}
                 onChange={e => onChange(e.target.value)} />
         </label>
     );
 }
 
 function BoolField({ item, value, onChange }: {
-    item: { display: string; description: string; value: any };
+    item: { display: string; description: string; value: any; disabled?: boolean };
     value: any; onChange: (v: boolean) => void;
 }) {
+    const disabled = !!item.disabled;
     return (
         <div className="flex items-center gap-2">
             <label className="text-base-content">{item.display}：</label>
             <div className="tooltip tooltip-right" data-tip={item.description}>
-                <label className="toggle text-base-content">
+                <label className={`toggle text-base-content${disabled ? ' cursor-not-allowed' : ''}`}>
                     <input type="checkbox" checked={!!value}
+                        disabled={disabled}
                         onChange={e => onChange(e.target.checked)} />
                     <svg aria-label="disabled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">

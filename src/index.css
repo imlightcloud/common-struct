@@ -17,6 +17,11 @@ html, body {
     outline: none;
 }
 
+[disabled],
+*:disabled {
+    cursor: not-allowed !important;
+}
+
 .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;

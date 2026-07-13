@@ -45,18 +45,23 @@ class AC {
         return result;
     }
 
-    /** Synchronous get: checks AUC cache first, then ADC. Call AC.init() first. */
+    /** Synchronous get: AUC → ADC. Disabled fields skip AUC unless allowDisabledSettingsOverride is true. */
     get(key: string): any {
         const [module, item] = key.split('.');
         if (!module || !item) { return undefined; }
 
-        const cached = AC._cache.get(this.aucPath);
-        if (cached) {
-            const aucValue = cached[module]?.config?.[item]?.value;
-            if (aucValue !== undefined) { return aucValue; }
+        const adcEntry = (ADC as Record<string, any>)[module]?.config?.[item];
+        const isDisabled = adcEntry?.disabled === true;
+
+        if (!isDisabled || getInternalConfig('basics.allowDisabledSettingsOverride')) {
+            const cached = AC._cache.get(this.aucPath);
+            if (cached) {
+                const aucValue = cached[module]?.config?.[item]?.value;
+                if (aucValue !== undefined) { return aucValue; }
+            }
         }
 
-        return (ADC as Record<string, any>)[module]?.config?.[item]?.value;
+        return adcEntry?.value;
     }
 
     async set(key: string, value: any): Promise<boolean> {
