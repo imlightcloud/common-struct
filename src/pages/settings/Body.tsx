@@ -5,6 +5,8 @@ import ADC from "@/config/app.json";
 import Card from "@/component/Card";
 import { anim } from "@/config/animation";
 import { getSettingsModule, onSettingsModuleChange } from "./Side";
+import { changePage } from "../lib";
+import { toast } from "sonner";
 
 function getMeta(moduleKey: string) {
     const m = (ADC as Record<string, any>)[moduleKey];
@@ -56,7 +58,8 @@ export default function Body() {
                 await ac.set(key, typed);
             }
         }
-        location.reload();
+        toast.success("修改成功！");
+        changePage("home", true, true);
     };
 
     const handleEnterComplete = () => {
