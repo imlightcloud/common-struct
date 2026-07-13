@@ -2,10 +2,14 @@ import clsx from "clsx";
 
 const INJECT = [
     '<style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none}</style>',
-    '<script>window.__api={',
-        'navigate:function(p){window.parent.postMessage({src:"external-page",type:"navigate",pid:p},"*")},',
-        'navigateBody:function(p){window.parent.postMessage({src:"external-page",type:"navigateBody",pid:p},"*")}',
-    '}</script>',
+    '<script>(function(){',
+        'var d=window.parent.document.documentElement.getAttribute("data-theme");',
+        'window.__api={',
+            'isDark:d==="dim",',
+            'navigate:function(p){window.parent.postMessage({src:"external-page",type:"navigate",pid:p},"*")},',
+            'navigateBody:function(p){window.parent.postMessage({src:"external-page",type:"navigateBody",pid:p},"*")}',
+        '}',
+    '})()</script>',
 ].join('');
 
 function wrapHtml(srcDoc: string): string {
