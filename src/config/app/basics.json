@@ -21,6 +21,11 @@
             "display": "刷新时询问",
             "description": "在点击刷新按钮的时候，询问是否刷新页面",
             "value": true
+        },
+        "toTopThreshold": {
+            "display": "回顶按钮阈值",
+            "description": "Body区域滚动超过此距离（px）后显示回到顶部按钮",
+            "value": 200
         }
     }
 }

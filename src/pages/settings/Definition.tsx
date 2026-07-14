@@ -5,7 +5,7 @@ const page = {
     title: "设置",
     panel: {
         mode: "custom",
-        width: "w-40",
+        width: "w-38",
         content: <Side />,
         panelScale: false
     },

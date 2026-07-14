@@ -52,9 +52,7 @@ export default function Body(){
                 <div className="badge badge-info">情报：你今天超可爱！(♡˙︶˙♡)</div>
                 <div className="badge badge-accent">我是Accent～闪着光来啦！(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</div>
             </Card>
-            <div className="h-6">
 
-            </div>
                             
         </>
     );

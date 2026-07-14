@@ -1,6 +1,7 @@
 import { createContext, ReactNode, useContext, useState, useRef, useEffect } from 'react';
 import { motion, useAnimate, animate as motionAnimate } from 'motion/react';
 import { anim } from '@/config/animation';
+import ToTop from '@/component/ToTop';
 
 // ========== Panel Exit Signal ==========
 
@@ -206,9 +207,11 @@ export function BodyContainer() {
 
     return (
         <div id="Body" ref={scope} className="flex-1 min-h-0 overflow-y-auto scrollbar-hide px-4">
-            <div ref={contentRef} className="h-full">
+            <div ref={contentRef}>
                 {bodyContent}
+                <div className="h-6"></div>
             </div>
+            <ToTop />
         </div>
     );
 }

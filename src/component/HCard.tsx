@@ -34,6 +34,7 @@ export default function HCard({ children, className, head, expand=true }: { chil
             <AnimatePresence initial={false}>
                 {expanded && (
                     <motion.div
+                        key="hcard-content"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
