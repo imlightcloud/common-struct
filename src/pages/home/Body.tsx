@@ -1,5 +1,6 @@
 import Card from "@/component/Card";
 import { changePage } from "../lib";
+import HCard from "@/component/HCard";
 
 export default function Body(){
     return (
@@ -26,6 +27,16 @@ export default function Body(){
             <div className="mockup-code">
                 <pre data-prefix="$"><code>tell you --message "当然！您也可以不使用Card组件！"</code></pre>
             </div>
+            <HCard className="flex flex-col gap-2 text-sm" head="Badges" expand={false}>
+                <div className="badge badge-primary">点击可展开，再点可折叠！(｀・ω・´)</div>
+                <div className="badge badge-neutral">折叠状态：内容隐藏中……(｡•́︿•̀｡)</div>
+                <div className="badge badge-secondary">展开状态：所有内容都看到啦！ヾ(≧▽≦*)o</div>
+                <div className="badge badge-success">折叠动画很顺滑！٩(◕‿◕｡)۶</div>
+                <div className="badge badge-warning">不要频繁点击，会累死的！(╯°□°）╯︵ ┻━┻</div>
+                <div className="badge badge-error">组件出错了？刷新一下？(´；ω；｀)</div>
+                <div className="badge badge-info">提示：折叠组件可以节省页面空间哦！(♡˙︶˙♡)</div>
+                <div className="badge badge-accent">我是Accent～可折叠可展开，我超实用！(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</div>
+            </HCard>
             <Card className="flex flex-col gap-2 text-sm">
                 <div className="badge badge-primary">这里支持徽章！(≧▽≦)</div>
                 <div className="badge badge-neutral">各种各样的徽章都有哦！(｡♡‿♡｡)</div>
