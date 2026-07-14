@@ -256,17 +256,23 @@ class AC {
         return result;
     }
 
+
     get(key: string): any {
         const [module, item] = key.split('.');
         if (!module || !item) { return undefined; }
 
-        const cached = AC._cache.get(this.aucPath);
-        if (cached) {
-            const aucValue = cached[module]?.config?.[item]?.value;
-            if (aucValue !== undefined) { return aucValue; }
+        const adcEntry = (ADC as Record<string, any>)[module]?.config?.[item];
+        const isDisabled = adcEntry?.disabled === true;
+
+        if (!isDisabled || getInternalConfig('basics.allowDisabledSettingsOverride')) {
+            const cached = AC._cache.get(this.aucPath);
+            if (cached) {
+                const aucValue = cached[module]?.config?.[item]?.value;
+                if (aucValue !== undefined) { return aucValue; }
+            }
         }
 
-        return (ADC as Record<string, any>)[module]?.config?.[item]?.value;
+        return adcEntry?.value;
     }
 
     async set(key: string, value: any): Promise<boolean> {
@@ -280,7 +286,6 @@ class AC {
         if (!auc[module]) { auc[module] = {}; }
         if (!auc[module].config) { auc[module].config = {}; }
         auc[module].config[item] = { value };
-
 
         AC._cache.set(this.aucPath, auc);
 
