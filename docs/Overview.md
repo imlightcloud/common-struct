@@ -34,6 +34,7 @@
 - 双色：提供亮色暗色两种模式，方便夜间用户自由使用切换。对于没有默认设置的用户，框架会自动读取OS的颜色信息
 - 扩展：允许加载外部页面，为插件系统提供了可能性。外部页面会被注入api，能调用程序的内部功能
 - 稳健：防白闪（Webview渲染完毕前窗口出现导致的闪烁）
+- 主题：有许多第三方DaisyUI主题，基于更大的可扩展性。
 
 
 
@@ -66,6 +67,22 @@
 **`@`指的是前端根目录，也就是项目目录下的`src`目录**
 
 **`@`指的是前端根目录，也就是项目目录下的`src`目录**
+
+
+
+### 程序前端目录结构
+
+由于本程序基本不涉及后端，所以我们简单了解一下前端目录结构：
+
+- `@/component`：存储自定义组件
+- `@/config`：程序配置系统所在地，存储配置和操作配置的工具
+- `@/layout`：用于布局的大组件，比如`Header`
+- `@/pages`：程序路由系统所在地，存储页面的所有信息和操作页面路由的工具
+- `@/tests`：由LLM编写的测试模块在这里
+- `@/themes`：存储许多CSS，它们都是DaisyUI的自定义主题。
+- `@/App.tsx`：主程序前端
+- `@/context.tsx`：存储contexts的文件，内部使用，实际开发过程中可忽略。`Body`部分的容器定义在其中，可以修改相关样式。
+- `@/index.css`：核心CSS文件，导入TailwindCSS和DaisyUI并完成部分配置。
 
 
 
@@ -190,6 +207,17 @@ getInternalConfig("basics.appName");
 >
 > - 模块级：和模块的`displayName`同级，设置为`true`（bool）即可。效果是Settings页面隐藏这个页面。
 > - 字段级：和字段的`display`同级，设置为`true`（bool）即可。效果是那几个字段无法被修改。
+
+> **关于刷新行为**
+>
+> 每一个**模块**的设置都可以人工设定刷新行为
+>
+> 由模块级别的`reload`和`changePage`参数（均为bool）决定。它们和模块的`displayName`同级，控制着保存以后的程序（类）刷新行为，并改变着保存按钮的文案：
+>
+> - `reload`：彻底执行浏览器级别刷新。比`changePage`权重高，其为`true`时会无视`changePage`。
+> - `changePage`：回到主页，刷新state状态。
+>
+> 此二者可以都是`false`。
 
 
 
@@ -458,6 +486,20 @@ export default list;
 
 
 
+补充：我们同时提供了一个`<HCard></HCard>`组件，提供一个带有动画的、可展开可折叠的特殊卡片。它的定义如下：
+
+```typescript
+function HCard({ children, className, head, expand=true }: { children:string | ReactNode, className?:string, head?:string, expand?:boolean }){
+    //...
+}
+```
+
+唯一需要说明的是，`expand`控制是否默认展开面板。
+
+`HCard`同样支持被动画速度参数控制。
+
+
+
 #### 如何定义外部页面
 
 外部页面存储在`binaryCurrentDir/.{appName(in InternalConfiguration)}/pages/[pid:string]/*`
@@ -546,6 +588,15 @@ const INJECT = [
 使用的时候`__api.functionName(parameters)`就好。示例的test页面也有相关实现。
 
 
+
+## 自定义主题
+
+把您的主题CSS放在`@/themes`下就可以被Vite自动加载，不需要修改其他任何文件，包括`index.css`
+
+程序的自定义主题（除了我们亲自做的）来自这些Github仓库，感谢TA们的贡献~
+
+- [HMarzban/daisyui-matsu-theme](https://github.com/HMarzban/daisyui-matsu-theme)
+- [dachinat/daisyui-themes](https://github.com/dachinat/daisyui-themes)
 
 
 

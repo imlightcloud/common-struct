@@ -206,8 +206,8 @@ export function BodyContainer() {
     }, [bodyContent]);
 
     return (
-        <div id="Body" ref={scope} className="flex-1 min-h-0 overflow-y-auto scrollbar-hide px-4">
-            <div ref={contentRef}>
+        <div id="Body" ref={scope} className="flex-1 min-h-0 px-4">
+            <div ref={contentRef} id="body-content" className="h-full overflow-y-auto scrollbar-hide">
                 {bodyContent}
                 <div className="h-6"></div>
             </div>

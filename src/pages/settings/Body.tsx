@@ -38,6 +38,17 @@ export default function Body() {
     useEffect(() => onSettingsModuleChange(() => setSelected(getSettingsModule())), []);
 
     const meta = getMeta(selected);
+    const mod = (ADC as Record<string, any>)[selected];
+    const reload = mod?.reload === true;
+    const goHome = mod?.changePage !== false;
+
+    let saveLabel = "保存设置";
+    if (reload) {
+        saveLabel = "保存并重载程序";
+    } else if (goHome) {
+        saveLabel = "保存并回到主页";
+    }
+
     const config = getConfig(selected);
     const entries = Object.entries(config).sort(([, a], [, b]) => {
         const aBool = typeof a.value === 'boolean';
@@ -59,7 +70,12 @@ export default function Body() {
             }
         }
         toast.success("修改成功！");
-        changePage("home", true, true);
+
+        if (reload) {
+            window.location.reload();
+        } else if (goHome) {
+            changePage("home", true, true);
+        }
     };
 
     const handleEnterComplete = () => {
@@ -98,7 +114,7 @@ export default function Body() {
                     )}
 
                     <button className="w-full btn btn-primary -my-2" onClick={handleSave}>
-                        保存并重载程序
+                        {saveLabel}
                     </button>
 
                     <Card className="flex flex-col gap-2 text-sm">

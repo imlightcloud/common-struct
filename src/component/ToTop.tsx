@@ -10,7 +10,7 @@ export default function ToTop(){
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const el = document.getElementById("Body");
+        const el = document.getElementById("body-content");
         if (!el) return;
 
         const handle = () => setVisible(el.scrollTop > threshold);
@@ -20,7 +20,7 @@ export default function ToTop(){
     }, [threshold]);
 
     const scrollToTop = () => {
-        document.getElementById("Body")?.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("body-content")?.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     return (
