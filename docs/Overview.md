@@ -417,7 +417,7 @@ const page = {
 export default page;
 ```
 
-我想，不需要注释也能让人一幕了然。
+我想，不需要注释也能让人一目了然。
 
 我们建议在`Definition`的同目录下写`Body.tsx`和`Side.tsx`，这可以很大程度提高程序可维护性和一致性。
 
