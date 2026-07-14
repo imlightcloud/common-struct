@@ -593,6 +593,32 @@ const INJECT = [
 
 把您的主题CSS放在`@/themes`下就可以被Vite自动加载，不需要修改其他任何文件，包括`index.css`
 
+现存的自定义主题有大概19个，其大致描述如下：
+
+| 文件名            | 主题名      | 亮/暗 | 风格描述                                                     |
+| ----------------- | ----------- | ----- | ------------------------------------------------------------ |
+| `andromeda.css`   | andromeda   | 暗色  | 科技/赛博感，蓝色主色调 + 粉色辅色，深暗色背景               |
+| `ayudark.css`     | ayudark     | 暗色  | 橙色主题暗色，蓝色强调，深海军蓝底色                         |
+| `catppuccin.css`  | catppuccin  | 暗色  | Catppuccin Mocha 风格，柔和粉彩暖调暗色，淡紫色辅色          |
+| `everforest.css`  | everforest  | 暗色  | 自然系大地色，柔和绿色 + 暗哑暖调中性色                      |
+| `flexoki.css`     | flexoki     | 暗色  | 复古暖调自然色，暗哑大地色，带纹理（noise）质感              |
+| `githubdark.css`  | githubdark  | 暗色  | GitHub 暗色主题，蓝色主色，清爽中性灰暗色                    |
+| `githublight.css` | githublight | 亮色  | GitHub 亮色主题，蓝色主色，清爽浅灰白色背景                  |
+| `gruvbox.css`     | gruvbox     | 暗色  | 经典复古暖调暗色，标志性 Gruvbox 配色，土橙 + 黄色           |
+| `kanagawa.css`    | kanagawa    | 暗色  | 日式灵感，暗哑蓝紫调，柔和暖褐色（神奈川风格）               |
+| `monokai.css`     | monokai     | 暗色  | 经典 Monokai，高饱和语法高亮色，灰色背景                     |
+| `nightfox.css`    | nightfox    | 暗色  | 冷调暗色，蓝紫配色，带纹理质感                               |
+| `nightowl.css`    | nightowl    | 暗色  | Night Owl（Sarah Drasner），深蓝暗色，鲜亮语法色             |
+| `onedarkpro.css`  | onedarkpro  | 暗色  | One Dark Pro（Atom 风格），青蓝主色，暗哑灰色                |
+| `rosepine.css`    | rosepine    | 暗色  | Rosé Pine，暖调玫瑰粉色调，柔和舒适暗色                      |
+| `solarized.css`   | solarized   | 暗色  | Solarized Dark（Ethan Schoonover），经典蓝绿/鸭绿调          |
+| `tokyonight.css`  | tokyonight  | 暗色  | Tokyo Night，蓝紫霓虹美学，深暗背景                          |
+| `vscode.css`      | vscode      | 暗色  | VS Code 默认暗色主题风格，蓝色主色配合深灰底                 |
+| `matsu.css`       | matsu       | 亮色  | 日式"松"主题，暖奶油米白调，Nunito 粗体字体，阴影描边替代边框，带纹理叠加 |
+| `cuslight.css`    | cuslight    | 亮色  | 自定义亮色（winter 改），蓝白冷淡极简风                      |
+
+
+
 程序的自定义主题（除了我们亲自做的）来自这些Github仓库，感谢TA们的贡献~
 
 - [HMarzban/daisyui-matsu-theme](https://github.com/HMarzban/daisyui-matsu-theme)
