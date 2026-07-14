@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 16px;
+    color: inherit;
+    background: transparent;
+  }
+  .card {
+    background: oklch(100% 0 0 / 0.6);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  h1 { font-size: 20px; margin-bottom: 8px; }
+  p { font-size: 14px; line-height: 1.6; color: oklch(50% 0 0); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .badge-success { background: oklch(80% 0.15 140); color: oklch(30% 0.05 140); }
+  .badge-info { background: oklch(85% 0.08 240); color: oklch(30% 0.05 240); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>&#x1F310; 外部页面测试</h1>
+    <p>这个页面的内容完全来自 <code>.exampleApp/pages/test.external/</code> 目录，由 iframe 嵌入渲染。</p>
+  </div>
+  <div class="card">
+    <p>&#x1F4C1; <strong>Definition.json</strong> 定义了标题、面板模式和内容路径</p>
+    <p>&#x1F4C4; <strong>body.html</strong> 和 <strong>side.html</strong> 是独立的 HTML 文件</p>
+  </div>
+  <div class="card">
+    <span class="badge badge-success">外部</span>
+    <span class="badge badge-info">iframe</span>
+    <span class="badge badge-success">动态加载</span>
+  </div>
+  <div class="card">
+    <h1>&#x1F517; API 桥测试</h1>
+    <p>下面按钮通过 <code>__api</code> 调用父窗口的导航功能：</p>
+    <p style="margin-top:8px">
+      <a href="javascript:__api.navigate('home')" style="color:oklch(55% 0.12 260);font-weight:600;">&#x1F3E0; 回主页</a>
+      &nbsp;&nbsp;
+      <a href="javascript:__api.navigateBody('settings')" style="color:oklch(55% 0.12 260);font-weight:600;">&#x2699; Body切设置</a>
+      &nbsp;&nbsp;
+      <a href="javascript:__api.navigate('test.external.reallyLong')" style="color:oklch(55% 0.12 260);font-weight:600;">&#x1F4DC; 超长页</a>
+    </p>
+  </div>
+</body>
+</html>

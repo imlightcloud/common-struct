@@ -1,0 +1,10 @@
+{
+    "title": "外部测试页",
+    "panel": {
+        "mode": "custom",
+        "width": "w-40",
+        "content": "./side.html",
+        "panelScale": false
+    },
+    "body": "./body.html"
+}
