@@ -7,6 +7,7 @@ import { anim } from "@/config/animation";
 import { getSettingsModule, onSettingsModuleChange } from "./Side";
 import { changePage } from "../lib";
 import { toast } from "sonner";
+import HCard from "@/component/HCard";
 
 function getMeta(moduleKey: string) {
     const m = (ADC as Record<string, any>)[moduleKey];
@@ -112,12 +113,11 @@ export default function Body() {
                             </p>
                         </Card>
                     )}
-
-                    <button className="w-full btn btn-primary -my-2" onClick={handleSave}>
-                        {saveLabel}
-                    </button>
-
-                    <Card className="flex flex-col gap-2 text-sm">
+                    
+                    <HCard className="flex flex-col gap-2 text-sm" head="设置项" expand={ true }>
+                        <button className="w-full btn btn-primary mt-0.5" onClick={handleSave}>
+                            {saveLabel}
+                        </button>
                         {entries.length === 0 && (
                             <p className="text-base-content/60">此模块暂无可配置项。</p>
                         )}
@@ -128,7 +128,7 @@ export default function Body() {
                                 ? <BoolField key={key} item={item} value={val} onChange={v => update(fullKey, v)} />
                                 : <TextField key={key} item={item} value={val} onChange={v => update(fullKey, v)} />;
                         })}
-                    </Card>
+                    </HCard>
                 </div>
             </motion.div>
         </AnimatePresence>
